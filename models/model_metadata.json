@@ -1,0 +1,3628 @@
+{
+  "best_model_name": "Voting Ensemble (GBR + ET + HGB)",
+  "raw_rows": 3553,
+  "cleaned_rows": 2758,
+  "train_rows": 2206,
+  "test_rows": 552,
+  "best_metrics": {
+    "Model": "Voting Ensemble (GBR + ET + HGB)",
+    "CV R2 Mean": 0.8312294093588806,
+    "Test R2 (Rp)": 0.9077785381423427,
+    "Test R2 (Log)": 0.9372420110326523,
+    "Test MAE (Juta Rp)": 675.2283510847665,
+    "Test MedAE (Juta Rp)": 212.58872060058968,
+    "Test RMSE (Miliar Rp)": 1.4609067597050518,
+    "Test MAPE (%)": 21.3447295683571
+  },
+  "interval_coverage_pct": 52.72,
+  "within_20_pct": 64.13,
+  "within_30_pct": 77.72,
+  "model_comparison": [
+    {
+      "Model": "Extra Trees",
+      "CV R2 Mean": 0.8119,
+      "Test R2 (Rp)": 0.9089,
+      "Test R2 (Log)": 0.9343,
+      "Test MAE (Juta Rp)": 649.29,
+      "Test MedAE (Juta Rp)": 186.6958,
+      "Test RMSE (Miliar Rp)": 1.4518,
+      "Test MAPE (%)": 21.2246
+    },
+    {
+      "Model": "Voting Ensemble (GBR + ET + HGB)",
+      "CV R2 Mean": 0.8312,
+      "Test R2 (Rp)": 0.9078,
+      "Test R2 (Log)": 0.9372,
+      "Test MAE (Juta Rp)": 675.2284,
+      "Test MedAE (Juta Rp)": 212.5887,
+      "Test RMSE (Miliar Rp)": 1.4609,
+      "Test MAPE (%)": 21.3447
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "CV R2 Mean": 0.825,
+      "Test R2 (Rp)": 0.8809,
+      "Test R2 (Log)": 0.9336,
+      "Test MAE (Juta Rp)": 736.9409,
+      "Test MedAE (Juta Rp)": 216.426,
+      "Test RMSE (Miliar Rp)": 1.6599,
+      "Test MAPE (%)": 21.8415
+    },
+    {
+      "Model": "Random Forest",
+      "CV R2 Mean": 0.8093,
+      "Test R2 (Rp)": 0.8963,
+      "Test R2 (Log)": 0.9289,
+      "Test MAE (Juta Rp)": 705.2815,
+      "Test MedAE (Juta Rp)": 212.9298,
+      "Test RMSE (Miliar Rp)": 1.5493,
+      "Test MAPE (%)": 22.4604
+    },
+    {
+      "Model": "Gradient Boosting",
+      "CV R2 Mean": 0.8267,
+      "Test R2 (Rp)": 0.8881,
+      "Test R2 (Log)": 0.931,
+      "Test MAE (Juta Rp)": 731.6703,
+      "Test MedAE (Juta Rp)": 222.3779,
+      "Test RMSE (Miliar Rp)": 1.6095,
+      "Test MAPE (%)": 22.6501
+    },
+    {
+      "Model": "Ridge (Linear Baseline)",
+      "CV R2 Mean": 0.7774,
+      "Test R2 (Rp)": 0.8641,
+      "Test R2 (Log)": 0.9166,
+      "Test MAE (Juta Rp)": 807.0999,
+      "Test MedAE (Juta Rp)": 289.953,
+      "Test RMSE (Miliar Rp)": 1.7737,
+      "Test MAPE (%)": 25.9892
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "building_size_m2",
+      "importance_mean": 0.33198,
+      "importance_std": 0.01454
+    },
+    {
+      "feature": "log_building",
+      "importance_mean": 0.20732,
+      "importance_std": 0.00845
+    },
+    {
+      "feature": "land_size_m2",
+      "importance_mean": 0.15078,
+      "importance_std": 0.0105
+    },
+    {
+      "feature": "district",
+      "importance_mean": 0.12484,
+      "importance_std": 0.01071
+    },
+    {
+      "feature": "log_land",
+      "importance_mean": 0.10243,
+      "importance_std": 0.0056
+    },
+    {
+      "feature": "dist_to_monas_km",
+      "importance_mean": 0.01822,
+      "importance_std": 0.00405
+    },
+    {
+      "feature": "lat",
+      "importance_mean": 0.01817,
+      "importance_std": 0.0054
+    },
+    {
+      "feature": "long",
+      "importance_mean": 0.01364,
+      "importance_std": 0.0076
+    },
+    {
+      "feature": "city",
+      "importance_mean": 0.01276,
+      "importance_std": 0.00376
+    },
+    {
+      "feature": "dist_to_scbd_km",
+      "importance_mean": 0.00792,
+      "importance_std": 0.00401
+    },
+    {
+      "feature": "floors",
+      "importance_mean": 0.00517,
+      "importance_std": 0.00298
+    },
+    {
+      "feature": "building_land_ratio",
+      "importance_mean": 0.00514,
+      "importance_std": 0.00232
+    },
+    {
+      "feature": "has_maid_area",
+      "importance_mean": 0.0045,
+      "importance_std": 0.00137
+    },
+    {
+      "feature": "property_condition_clean",
+      "importance_mean": 0.00361,
+      "importance_std": 0.00314
+    },
+    {
+      "feature": "facility_count",
+      "importance_mean": 0.00305,
+      "importance_std": 0.00083
+    },
+    {
+      "feature": "bathrooms",
+      "importance_mean": 0.00218,
+      "importance_std": 0.00165
+    },
+    {
+      "feature": "furnishing_clean",
+      "importance_mean": 0.00157,
+      "importance_std": 0.00248
+    },
+    {
+      "feature": "electricity_va",
+      "importance_mean": 0.00154,
+      "importance_std": 0.00157
+    },
+    {
+      "feature": "bedrooms",
+      "importance_mean": 0.00086,
+      "importance_std": 0.00097
+    },
+    {
+      "feature": "certificate",
+      "importance_mean": 0.00023,
+      "importance_std": 0.00124
+    },
+    {
+      "feature": "total_parking",
+      "importance_mean": -0.0001,
+      "importance_std": 0.0013
+    }
+  ],
+  "cleaning_audit": {
+    "01_raw_rows": 3553,
+    "02_after_drop_critical_na": 3551,
+    "03_after_deduplication": 2911,
+    "04_after_geo_bounds": 2906,
+    "05_after_non_residential_filter": 2814,
+    "06_after_domain_sanity_bounds": 2758
+  },
+  "district_lookup": [
+    {
+      "city": "Bekasi",
+      "district": "Babelan",
+      "count": 17,
+      "median_lat": -6.1263046,
+      "median_long": 107.0217935,
+      "median_price": 370000000.0,
+      "median_price_per_m2": 6166666.666666667
+    },
+    {
+      "city": "Bekasi",
+      "district": "Bekasi",
+      "count": 30,
+      "median_lat": -6.2849775,
+      "median_long": 106.970127,
+      "median_price": 1099500000.0,
+      "median_price_per_m2": 9754578.754578754
+    },
+    {
+      "city": "Bekasi",
+      "district": "Bekasi Barat",
+      "count": 5,
+      "median_lat": -6.231754,
+      "median_long": 106.9629205,
+      "median_price": 950000000.0,
+      "median_price_per_m2": 9794871.794871794
+    },
+    {
+      "city": "Bekasi",
+      "district": "Bekasi Kota",
+      "count": 12,
+      "median_lat": -6.2845395,
+      "median_long": 106.973377,
+      "median_price": 829500000.0,
+      "median_price_per_m2": 9761566.332218505
+    },
+    {
+      "city": "Bekasi",
+      "district": "Bekasi Timur",
+      "count": 14,
+      "median_lat": -6.242993,
+      "median_long": 107.0180104,
+      "median_price": 877000000.0,
+      "median_price_per_m2": 9004629.62962963
+    },
+    {
+      "city": "Bekasi",
+      "district": "Bekasi Utara",
+      "count": 19,
+      "median_lat": -6.2054536,
+      "median_long": 107.006438,
+      "median_price": 875000000.0,
+      "median_price_per_m2": 9722222.222222222
+    },
+    {
+      "city": "Bekasi",
+      "district": "Bintara",
+      "count": 7,
+      "median_lat": -6.227202,
+      "median_long": 106.9584634,
+      "median_price": 1000000000.0,
+      "median_price_per_m2": 13888888.888888888
+    },
+    {
+      "city": "Bekasi",
+      "district": "Caman",
+      "count": 2,
+      "median_lat": -6.2573002,
+      "median_long": 106.9468458,
+      "median_price": 3500000000.0,
+      "median_price_per_m2": 9748182.762201454
+    },
+    {
+      "city": "Bekasi",
+      "district": "Cibitung",
+      "count": 3,
+      "median_lat": -6.243801,
+      "median_long": 107.1036725,
+      "median_price": 500000000.0,
+      "median_price_per_m2": 8333333.333333333
+    },
+    {
+      "city": "Bekasi",
+      "district": "Cibubur",
+      "count": 13,
+      "median_lat": -6.3551787,
+      "median_long": 106.8646203,
+      "median_price": 1180000000.0,
+      "median_price_per_m2": 12777777.777777778
+    },
+    {
+      "city": "Bekasi",
+      "district": "Cikarang",
+      "count": 5,
+      "median_lat": -6.315046,
+      "median_long": 107.1542629,
+      "median_price": 440000000.0,
+      "median_price_per_m2": 6666666.666666667
+    },
+    {
+      "city": "Bekasi",
+      "district": "Cikarang Selatan",
+      "count": 6,
+      "median_lat": -6.3328146,
+      "median_long": 107.1247334,
+      "median_price": 399500000.0,
+      "median_price_per_m2": 6500000.0
+    },
+    {
+      "city": "Bekasi",
+      "district": "Cikunir",
+      "count": 4,
+      "median_lat": -6.2744002,
+      "median_long": 106.9620321,
+      "median_price": 1050000000.0,
+      "median_price_per_m2": 9129403.79403794
+    },
+    {
+      "city": "Bekasi",
+      "district": "Cimuning",
+      "count": 2,
+      "median_lat": -6.3225674,
+      "median_long": 107.0232889,
+      "median_price": 701000000.0,
+      "median_price_per_m2": 8965277.777777778
+    },
+    {
+      "city": "Bekasi",
+      "district": "Duren Jaya",
+      "count": 2,
+      "median_lat": -6.2377114,
+      "median_long": 107.0238565,
+      "median_price": 647500000.0,
+      "median_price_per_m2": 8041666.666666666
+    },
+    {
+      "city": "Bekasi",
+      "district": "Duta Harapan",
+      "count": 3,
+      "median_lat": -6.217795,
+      "median_long": 107.0160136,
+      "median_price": 1300000000.0,
+      "median_price_per_m2": 14210526.315789474
+    },
+    {
+      "city": "Bekasi",
+      "district": "Galaxy",
+      "count": 11,
+      "median_lat": -6.2682681,
+      "median_long": 106.9702047,
+      "median_price": 1900000000.0,
+      "median_price_per_m2": 16369047.61904762
+    },
+    {
+      "city": "Bekasi",
+      "district": "Golden City",
+      "count": 1,
+      "median_lat": -6.2873333,
+      "median_long": 106.8931387,
+      "median_price": 500000000.0,
+      "median_price_per_m2": 4385964.912280702
+    },
+    {
+      "city": "Bekasi",
+      "district": "Grand Wisata",
+      "count": 10,
+      "median_lat": -6.2831904,
+      "median_long": 107.045462,
+      "median_price": 2080000000.0,
+      "median_price_per_m2": 11541666.666666668
+    },
+    {
+      "city": "Bekasi",
+      "district": "Harapan Baru",
+      "count": 3,
+      "median_lat": -6.2155785,
+      "median_long": 107.0165589,
+      "median_price": 950000000.0,
+      "median_price_per_m2": 9027777.777777778
+    },
+    {
+      "city": "Bekasi",
+      "district": "Harapan Indah",
+      "count": 56,
+      "median_lat": -6.1817523,
+      "median_long": 106.9736839,
+      "median_price": 1265000000.0,
+      "median_price_per_m2": 10951017.811704835
+    },
+    {
+      "city": "Bekasi",
+      "district": "Harapan Jaya",
+      "count": 2,
+      "median_lat": -6.2083839,
+      "median_long": 106.990291,
+      "median_price": 975000000.0,
+      "median_price_per_m2": 8796296.296296297
+    },
+    {
+      "city": "Bekasi",
+      "district": "Harapan Mulya",
+      "count": 3,
+      "median_lat": -6.2273535,
+      "median_long": 106.9901524,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 7638888.888888889
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jababeka",
+      "count": 1,
+      "median_lat": -6.2890467,
+      "median_long": 107.1349794,
+      "median_price": 690000000.0,
+      "median_price_per_m2": 7666666.666666667
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jaka Sampurna",
+      "count": 2,
+      "median_lat": -6.243724,
+      "median_long": 106.965328,
+      "median_price": 1750000000.0,
+      "median_price_per_m2": 11357476.635514019
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jaka Setia",
+      "count": 2,
+      "median_lat": -6.2650605,
+      "median_long": 106.9740988,
+      "median_price": 1605000000.0,
+      "median_price_per_m2": 13601694.915254237
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jati Asih",
+      "count": 31,
+      "median_lat": -6.3102779,
+      "median_long": 106.9565924,
+      "median_price": 750000000.0,
+      "median_price_per_m2": 9615384.615384616
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jati Cempaka",
+      "count": 1,
+      "median_lat": -6.2606564,
+      "median_long": 106.9157185,
+      "median_price": 1100000000.0,
+      "median_price_per_m2": 6043956.043956044
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jati Luhur",
+      "count": 1,
+      "median_lat": -6.3195624,
+      "median_long": 106.95125,
+      "median_price": 750000000.0,
+      "median_price_per_m2": 9615384.615384616
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jati Mekar",
+      "count": 4,
+      "median_lat": -6.295393,
+      "median_long": 106.948639,
+      "median_price": 1187500000.0,
+      "median_price_per_m2": 10921940.928270042
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jati Sari",
+      "count": 1,
+      "median_lat": -6.3372254,
+      "median_long": 106.949501,
+      "median_price": 490000000.0,
+      "median_price_per_m2": 7424242.424242424
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatibening",
+      "count": 16,
+      "median_lat": -6.2607598,
+      "median_long": 106.9489954,
+      "median_price": 1300000000.0,
+      "median_price_per_m2": 13571428.57142857
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatikramat",
+      "count": 1,
+      "median_lat": -6.2780509,
+      "median_long": 106.946889,
+      "median_price": 950000000.0,
+      "median_price_per_m2": 14615384.615384616
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatimakmur",
+      "count": 1,
+      "median_lat": -6.2824174,
+      "median_long": 106.929647,
+      "median_price": 1150000000.0,
+      "median_price_per_m2": 12777777.777777778
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatimelati",
+      "count": 1,
+      "median_lat": -6.315665,
+      "median_long": 106.931219,
+      "median_price": 980000000.0,
+      "median_price_per_m2": 7259259.259259259
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatimurni",
+      "count": 3,
+      "median_lat": -6.327651,
+      "median_long": 106.930195,
+      "median_price": 695000000.0,
+      "median_price_per_m2": 8797468.35443038
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatiraden",
+      "count": 1,
+      "median_lat": -6.354041,
+      "median_long": 106.9243855,
+      "median_price": 1080000000.0,
+      "median_price_per_m2": 10285714.285714285
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatirangga",
+      "count": 3,
+      "median_lat": -6.363249,
+      "median_long": 106.9403936,
+      "median_price": 1180000000.0,
+      "median_price_per_m2": 14047619.047619049
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatiranggon",
+      "count": 1,
+      "median_lat": -6.3393255,
+      "median_long": 106.9292124,
+      "median_price": 995000000.0,
+      "median_price_per_m2": 12756410.256410256
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatisampurna",
+      "count": 15,
+      "median_lat": -6.363929,
+      "median_long": 106.9250756,
+      "median_price": 1150000000.0,
+      "median_price_per_m2": 11782178.217821782
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatiwaringin",
+      "count": 11,
+      "median_lat": -6.2763919,
+      "median_long": 106.917945,
+      "median_price": 1800000000.0,
+      "median_price_per_m2": 13397129.18660287
+    },
+    {
+      "city": "Bekasi",
+      "district": "Jatiwarna",
+      "count": 12,
+      "median_lat": -6.30538,
+      "median_long": 106.9294595,
+      "median_price": 1140000000.0,
+      "median_price_per_m2": 12742857.142857142
+    },
+    {
+      "city": "Bekasi",
+      "district": "Kaliabang",
+      "count": 2,
+      "median_lat": -6.189063,
+      "median_long": 107.002482,
+      "median_price": 609000000.0,
+      "median_price_per_m2": 6581250.0
+    },
+    {
+      "city": "Bekasi",
+      "district": "Karang Satria",
+      "count": 4,
+      "median_lat": -6.22255,
+      "median_long": 107.041882,
+      "median_price": 473000000.0,
+      "median_price_per_m2": 6569444.444444444
+    },
+    {
+      "city": "Bekasi",
+      "district": "Kayuringin Jaya",
+      "count": 3,
+      "median_lat": -6.2386895,
+      "median_long": 106.9847315,
+      "median_price": 900000000.0,
+      "median_price_per_m2": 6000000.0
+    },
+    {
+      "city": "Bekasi",
+      "district": "Kebalen",
+      "count": 1,
+      "median_lat": -6.18942,
+      "median_long": 107.0379879,
+      "median_price": 300000000.0,
+      "median_price_per_m2": 5000000.0
+    },
+    {
+      "city": "Bekasi",
+      "district": "Kemang Pratama",
+      "count": 12,
+      "median_lat": -6.2719831,
+      "median_long": 106.9872978,
+      "median_price": 1900000000.0,
+      "median_price_per_m2": 13179012.345679011
+    },
+    {
+      "city": "Bekasi",
+      "district": "Komsen",
+      "count": 1,
+      "median_lat": -6.2875516,
+      "median_long": 106.9456702,
+      "median_price": 700000000.0,
+      "median_price_per_m2": 8974358.974358974
+    },
+    {
+      "city": "Bekasi",
+      "district": "Kranji",
+      "count": 2,
+      "median_lat": -6.2281985,
+      "median_long": 106.9760771,
+      "median_price": 1387500000.0,
+      "median_price_per_m2": 7870535.714285715
+    },
+    {
+      "city": "Bekasi",
+      "district": "Margahayu",
+      "count": 1,
+      "median_lat": -6.2510934,
+      "median_long": 107.0118029,
+      "median_price": 1300000000.0,
+      "median_price_per_m2": 10317460.317460317
+    },
+    {
+      "city": "Bekasi",
+      "district": "Medan Satria",
+      "count": 1,
+      "median_lat": -6.2036815,
+      "median_long": 106.982591,
+      "median_price": 1290000000.0,
+      "median_price_per_m2": 13723404.255319148
+    },
+    {
+      "city": "Bekasi",
+      "district": "Mustikajaya",
+      "count": 10,
+      "median_lat": -6.292665,
+      "median_long": 107.0274099,
+      "median_price": 685000000.0,
+      "median_price_per_m2": 8040000.0
+    },
+    {
+      "city": "Bekasi",
+      "district": "Mustikasari",
+      "count": 2,
+      "median_lat": -6.2912516,
+      "median_long": 107.0077795,
+      "median_price": 625000000.0,
+      "median_price_per_m2": 9680735.93073593
+    },
+    {
+      "city": "Bekasi",
+      "district": "Narogong",
+      "count": 4,
+      "median_lat": -6.3288325,
+      "median_long": 106.9814162,
+      "median_price": 570000000.0,
+      "median_price_per_m2": 6726190.476190476
+    },
+    {
+      "city": "Bekasi",
+      "district": "Pedurenan",
+      "count": 1,
+      "median_lat": -6.3165035,
+      "median_long": 107.005596,
+      "median_price": 2400000000.0,
+      "median_price_per_m2": 10666666.666666666
+    },
+    {
+      "city": "Bekasi",
+      "district": "Pejuang",
+      "count": 4,
+      "median_lat": -6.1852574,
+      "median_long": 106.9879915,
+      "median_price": 745000000.0,
+      "median_price_per_m2": 7830769.230769231
+    },
+    {
+      "city": "Bekasi",
+      "district": "Pekayon",
+      "count": 3,
+      "median_lat": -6.259046,
+      "median_long": 106.9825249,
+      "median_price": 2900000000.0,
+      "median_price_per_m2": 12033195.020746889
+    },
+    {
+      "city": "Bekasi",
+      "district": "Perwira",
+      "count": 1,
+      "median_lat": -6.208456,
+      "median_long": 107.009289,
+      "median_price": 950000000.0,
+      "median_price_per_m2": 10215053.76344086
+    },
+    {
+      "city": "Bekasi",
+      "district": "Pondok Gede",
+      "count": 8,
+      "median_lat": -6.2717463,
+      "median_long": 106.930825,
+      "median_price": 1920000000.0,
+      "median_price_per_m2": 12161316.21187801
+    },
+    {
+      "city": "Bekasi",
+      "district": "Pondok Ungu",
+      "count": 12,
+      "median_lat": -6.1800099,
+      "median_long": 107.0054386,
+      "median_price": 465000000.0,
+      "median_price_per_m2": 6234593.837535014
+    },
+    {
+      "city": "Bekasi",
+      "district": "Pondokmelati",
+      "count": 2,
+      "median_lat": -6.310185,
+      "median_long": 106.9254604,
+      "median_price": 2249500000.0,
+      "median_price_per_m2": 12683371.515845742
+    },
+    {
+      "city": "Bekasi",
+      "district": "Rawalumbu",
+      "count": 2,
+      "median_lat": -6.280399,
+      "median_long": 106.9945355,
+      "median_price": 812500000.0,
+      "median_price_per_m2": 7500000.0
+    },
+    {
+      "city": "Bekasi",
+      "district": "Satriajaya",
+      "count": 1,
+      "median_lat": -6.211545,
+      "median_long": 107.05022,
+      "median_price": 418000000.0,
+      "median_price_per_m2": 5805555.555555556
+    },
+    {
+      "city": "Bekasi",
+      "district": "Serang Baru",
+      "count": 2,
+      "median_lat": -6.3954375,
+      "median_long": 107.1176339,
+      "median_price": 270000000.0,
+      "median_price_per_m2": 3233333.333333333
+    },
+    {
+      "city": "Bekasi",
+      "district": "Setu",
+      "count": 8,
+      "median_lat": -6.358777,
+      "median_long": 107.0348331,
+      "median_price": 378500000.0,
+      "median_price_per_m2": 5962878.787878788
+    },
+    {
+      "city": "Bekasi",
+      "district": "Summarecon Bekasi",
+      "count": 25,
+      "median_lat": -6.223945,
+      "median_long": 106.9862751,
+      "median_price": 2350000000.0,
+      "median_price_per_m2": 17013888.888888888
+    },
+    {
+      "city": "Bekasi",
+      "district": "Tambun Selatan",
+      "count": 7,
+      "median_lat": -6.2521334,
+      "median_long": 107.0535555,
+      "median_price": 680000000.0,
+      "median_price_per_m2": 6855670.103092783
+    },
+    {
+      "city": "Bekasi",
+      "district": "Tambun Utara",
+      "count": 5,
+      "median_lat": -6.1996851,
+      "median_long": 107.0622475,
+      "median_price": 345000000.0,
+      "median_price_per_m2": 5750000.0
+    },
+    {
+      "city": "Bekasi",
+      "district": "Tanah Tinggi",
+      "count": 1,
+      "median_lat": -6.1675557,
+      "median_long": 107.0039392,
+      "median_price": 420000000.0,
+      "median_price_per_m2": 7000000.0
+    },
+    {
+      "city": "Bekasi",
+      "district": "Tarumajaya",
+      "count": 16,
+      "median_lat": -6.12097,
+      "median_long": 107.0004485,
+      "median_price": 789500000.0,
+      "median_price_per_m2": 7500000.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Babakan Madang",
+      "count": 1,
+      "median_lat": -6.5721445,
+      "median_long": 106.907121,
+      "median_price": 725000000.0,
+      "median_price_per_m2": 8630952.38095238
+    },
+    {
+      "city": "Bogor",
+      "district": "Bantar Jati",
+      "count": 1,
+      "median_lat": -6.5766146,
+      "median_long": 106.8058735,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Baranangsiang",
+      "count": 6,
+      "median_lat": -6.6097729,
+      "median_long": 106.8130539,
+      "median_price": 5400000000.0,
+      "median_price_per_m2": 8504329.004329003
+    },
+    {
+      "city": "Bogor",
+      "district": "Batutulis",
+      "count": 1,
+      "median_lat": -6.6219274,
+      "median_long": 106.8088855,
+      "median_price": 1050000000.0,
+      "median_price_per_m2": 9130434.782608695
+    },
+    {
+      "city": "Bogor",
+      "district": "Bogor Barat",
+      "count": 11,
+      "median_lat": -6.5766335,
+      "median_long": 106.765742,
+      "median_price": 1440000000.0,
+      "median_price_per_m2": 8711111.111111112
+    },
+    {
+      "city": "Bogor",
+      "district": "Bogor Nirwana Residence",
+      "count": 4,
+      "median_lat": -6.6404231,
+      "median_long": 106.786023,
+      "median_price": 2345000000.0,
+      "median_price_per_m2": 7657026.481199937
+    },
+    {
+      "city": "Bogor",
+      "district": "Bojong",
+      "count": 4,
+      "median_lat": -6.4769375,
+      "median_long": 106.7880935,
+      "median_price": 447500000.0,
+      "median_price_per_m2": 5577777.777777778
+    },
+    {
+      "city": "Bogor",
+      "district": "Bojong Gede",
+      "count": 20,
+      "median_lat": -6.4769375,
+      "median_long": 106.7880935,
+      "median_price": 387000000.0,
+      "median_price_per_m2": 4818452.380952381
+    },
+    {
+      "city": "Bogor",
+      "district": "Bojong Kulur",
+      "count": 1,
+      "median_lat": -6.3201426,
+      "median_long": 106.970528,
+      "median_price": 575000000.0,
+      "median_price_per_m2": 6388888.888888889
+    },
+    {
+      "city": "Bogor",
+      "district": "Bojongsari",
+      "count": 3,
+      "median_lat": -6.399214,
+      "median_long": 106.7410278,
+      "median_price": 900000000.0,
+      "median_price_per_m2": 12857142.857142856
+    },
+    {
+      "city": "Bogor",
+      "district": "Bukit Sentul",
+      "count": 2,
+      "median_lat": -6.5815392,
+      "median_long": 106.8571083,
+      "median_price": 1092500000.0,
+      "median_price_per_m2": 11819739.952718675
+    },
+    {
+      "city": "Bogor",
+      "district": "Ciampea",
+      "count": 1,
+      "median_lat": -6.5738261,
+      "median_long": 106.7016842,
+      "median_price": 750000000.0,
+      "median_price_per_m2": 8928571.42857143
+    },
+    {
+      "city": "Bogor",
+      "district": "Ciangsana",
+      "count": 3,
+      "median_lat": -6.3567365,
+      "median_long": 106.9572416,
+      "median_price": 908000000.0,
+      "median_price_per_m2": 8407407.407407407
+    },
+    {
+      "city": "Bogor",
+      "district": "Ciapus",
+      "count": 2,
+      "median_lat": -6.5994249,
+      "median_long": 106.748736,
+      "median_price": 817500000.0,
+      "median_price_per_m2": 9555851.063829787
+    },
+    {
+      "city": "Bogor",
+      "district": "Ciawi",
+      "count": 3,
+      "median_lat": -6.658375,
+      "median_long": 106.8506135,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 12871287.128712872
+    },
+    {
+      "city": "Bogor",
+      "district": "Cibinong",
+      "count": 39,
+      "median_lat": -6.4824535,
+      "median_long": 106.8367054,
+      "median_price": 688000000.0,
+      "median_price_per_m2": 8319444.444444444
+    },
+    {
+      "city": "Bogor",
+      "district": "Cibubur",
+      "count": 15,
+      "median_lat": -6.3551778,
+      "median_long": 106.8483112,
+      "median_price": 1000000000.0,
+      "median_price_per_m2": 12000000.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Cibuluh",
+      "count": 1,
+      "median_lat": -6.560325,
+      "median_long": 106.8151974,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Cijeruk",
+      "count": 1,
+      "median_lat": -6.681057,
+      "median_long": 106.791227,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Cikeas",
+      "count": 15,
+      "median_lat": -6.4014935,
+      "median_long": 106.9279365,
+      "median_price": 661000000.0,
+      "median_price_per_m2": 7840000.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Cilebut",
+      "count": 10,
+      "median_lat": -6.5302555,
+      "median_long": 106.7931885,
+      "median_price": 360000000.0,
+      "median_price_per_m2": 5000000.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Cilendek",
+      "count": 1,
+      "median_lat": -6.5700495,
+      "median_long": 106.766599,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Cilendek Barat",
+      "count": 1,
+      "median_lat": -6.5700495,
+      "median_long": 106.766599,
+      "median_price": 13000000000.0,
+      "median_price_per_m2": 13000000.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Cilendek Timur",
+      "count": 2,
+      "median_lat": -6.569745,
+      "median_long": 106.7772769,
+      "median_price": 2747500000.0,
+      "median_price_per_m2": 12379316.420014095
+    },
+    {
+      "city": "Bogor",
+      "district": "Cileungsi",
+      "count": 27,
+      "median_lat": -6.39754,
+      "median_long": 106.96505,
+      "median_price": 499000000.0,
+      "median_price_per_m2": 7500000.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Ciluar",
+      "count": 1,
+      "median_lat": -6.5633564,
+      "median_long": 106.8296675,
+      "median_price": 3800000000.0,
+      "median_price_per_m2": 2842183.9940164546
+    },
+    {
+      "city": "Bogor",
+      "district": "Cimahpar",
+      "count": 1,
+      "median_lat": -6.5850174,
+      "median_long": 106.8298865,
+      "median_price": 780000000.0,
+      "median_price_per_m2": 7428571.428571428
+    },
+    {
+      "city": "Bogor",
+      "district": "Cimangu",
+      "count": 2,
+      "median_lat": -6.5669486,
+      "median_long": 106.7941563,
+      "median_price": 1660000000.0,
+      "median_price_per_m2": 8616502.099648166
+    },
+    {
+      "city": "Bogor",
+      "district": "Ciomas",
+      "count": 5,
+      "median_lat": -6.6068275,
+      "median_long": 106.763125,
+      "median_price": 780000000.0,
+      "median_price_per_m2": 9090909.090909092
+    },
+    {
+      "city": "Bogor",
+      "district": "Cipanas",
+      "count": 4,
+      "median_lat": -6.7213695,
+      "median_long": 106.9444128,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 4848049.281314168
+    },
+    {
+      "city": "Bogor",
+      "district": "Ciparigi",
+      "count": 2,
+      "median_lat": -6.5463115,
+      "median_long": 106.8168031,
+      "median_price": 2450000000.0,
+      "median_price_per_m2": 12472766.884531591
+    },
+    {
+      "city": "Bogor",
+      "district": "Cipayung",
+      "count": 1,
+      "median_lat": -6.6466589,
+      "median_long": 106.8779849,
+      "median_price": 200000000.0,
+      "median_price_per_m2": 4000000.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Ciseeng",
+      "count": 4,
+      "median_lat": -6.459164,
+      "median_long": 106.682845,
+      "median_price": 542500000.0,
+      "median_price_per_m2": 8684895.833333334
+    },
+    {
+      "city": "Bogor",
+      "district": "Citaringgul",
+      "count": 1,
+      "median_lat": -6.5682695,
+      "median_long": 106.8546795,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Citeureup",
+      "count": 1,
+      "median_lat": -6.5209289,
+      "median_long": 106.896069,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Curug",
+      "count": 5,
+      "median_lat": -6.544858,
+      "median_long": 106.7683245,
+      "median_price": 785000000.0,
+      "median_price_per_m2": 9679487.17948718
+    },
+    {
+      "city": "Bogor",
+      "district": "Dramaga",
+      "count": 4,
+      "median_lat": -6.5875072,
+      "median_long": 106.7319552,
+      "median_price": 872500000.0,
+      "median_price_per_m2": 4043055.5555555555
+    },
+    {
+      "city": "Bogor",
+      "district": "Gunung Putri",
+      "count": 5,
+      "median_lat": -6.3882496,
+      "median_long": 106.9273915,
+      "median_price": 1680000000.0,
+      "median_price_per_m2": 11666666.666666666
+    },
+    {
+      "city": "Bogor",
+      "district": "Gunung Sindur",
+      "count": 23,
+      "median_lat": -6.387334,
+      "median_long": 106.6872949,
+      "median_price": 755000000.0,
+      "median_price_per_m2": 10384615.384615384
+    },
+    {
+      "city": "Bogor",
+      "district": "Jonggol",
+      "count": 18,
+      "median_lat": -6.50635,
+      "median_long": 107.055555,
+      "median_price": 352500000.0,
+      "median_price_per_m2": 4166666.6666666665
+    },
+    {
+      "city": "Bogor",
+      "district": "Karang Tengah",
+      "count": 1,
+      "median_lat": -6.6002199,
+      "median_long": 106.93231,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Katulampa",
+      "count": 2,
+      "median_lat": -6.6154285,
+      "median_long": 106.8298214,
+      "median_price": 1570000000.0,
+      "median_price_per_m2": 14516369.047619049
+    },
+    {
+      "city": "Bogor",
+      "district": "Kedung Halang",
+      "count": 4,
+      "median_lat": -6.5502955,
+      "median_long": 106.8097115,
+      "median_price": 1250000000.0,
+      "median_price_per_m2": 12767379.679144384
+    },
+    {
+      "city": "Bogor",
+      "district": "Kedungbadak",
+      "count": 1,
+      "median_lat": -6.5624554,
+      "median_long": 106.7991119,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Kedungwaringin",
+      "count": 1,
+      "median_lat": -6.5667204,
+      "median_long": 106.781873,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Kemang",
+      "count": 6,
+      "median_lat": -6.5075365,
+      "median_long": 106.7295099,
+      "median_price": 592500000.0,
+      "median_price_per_m2": 7574404.761904762
+    },
+    {
+      "city": "Bogor",
+      "district": "Kota Wisata",
+      "count": 27,
+      "median_lat": -6.381012,
+      "median_long": 106.9620255,
+      "median_price": 1700000000.0,
+      "median_price_per_m2": 12083333.333333334
+    },
+    {
+      "city": "Bogor",
+      "district": "Laladon",
+      "count": 1,
+      "median_lat": -6.583321,
+      "median_long": 106.75488,
+      "median_price": 450000000.0,
+      "median_price_per_m2": 6250000.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Legenda Wisata",
+      "count": 9,
+      "median_lat": -6.4039107,
+      "median_long": 106.9452029,
+      "median_price": 2200000000.0,
+      "median_price_per_m2": 11029411.764705881
+    },
+    {
+      "city": "Bogor",
+      "district": "Leuwinanggung",
+      "count": 1,
+      "median_lat": -6.4102361,
+      "median_long": 106.8882494,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Limusnunggal",
+      "count": 1,
+      "median_lat": -6.3725429,
+      "median_long": 106.969223,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Megamendung",
+      "count": 4,
+      "median_lat": -6.67582,
+      "median_long": 106.9219299,
+      "median_price": 2850000000.0,
+      "median_price_per_m2": 10351978.957525954
+    },
+    {
+      "city": "Bogor",
+      "district": "Mulyaharja",
+      "count": 1,
+      "median_lat": -6.6387205,
+      "median_long": 106.7861494,
+      "median_price": 2040000000.0,
+      "median_price_per_m2": 11333333.333333334
+    },
+    {
+      "city": "Bogor",
+      "district": "Pabaton",
+      "count": 1,
+      "median_lat": -6.5889641,
+      "median_long": 106.794137,
+      "median_price": 1900000000.0,
+      "median_price_per_m2": 7142857.142857143
+    },
+    {
+      "city": "Bogor",
+      "district": "Pamoyanan",
+      "count": 1,
+      "median_lat": -6.640898,
+      "median_long": 106.8034651,
+      "median_price": 595000000.0,
+      "median_price_per_m2": 6611111.111111111
+    },
+    {
+      "city": "Bogor",
+      "district": "Parung",
+      "count": 16,
+      "median_lat": -6.43971,
+      "median_long": 106.7051599,
+      "median_price": 725000000.0,
+      "median_price_per_m2": 10498621.323529411
+    },
+    {
+      "city": "Bogor",
+      "district": "Parung Panjang",
+      "count": 11,
+      "median_lat": -6.3731789,
+      "median_long": 106.55458,
+      "median_price": 590000000.0,
+      "median_price_per_m2": 9833333.333333334
+    },
+    {
+      "city": "Bogor",
+      "district": "Pasir Kuda",
+      "count": 1,
+      "median_lat": -6.6069484,
+      "median_long": 106.783503,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Pasirlaja",
+      "count": 1,
+      "median_lat": -6.5501679,
+      "median_long": 106.836927,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Pasirmulya",
+      "count": 1,
+      "median_lat": -6.5986811,
+      "median_long": 106.7744874,
+      "median_price": 690000000.0,
+      "median_price_per_m2": 4928571.428571428
+    },
+    {
+      "city": "Bogor",
+      "district": "Puncak",
+      "count": 5,
+      "median_lat": -6.7028187,
+      "median_long": 106.9990215,
+      "median_price": 805000000.0,
+      "median_price_per_m2": 5641025.641025641
+    },
+    {
+      "city": "Bogor",
+      "district": "Rancamaya",
+      "count": 6,
+      "median_lat": -6.6717395,
+      "median_long": 106.8263784,
+      "median_price": 1460000000.0,
+      "median_price_per_m2": 8429544.1089402
+    },
+    {
+      "city": "Bogor",
+      "district": "Rangga Mekar",
+      "count": 3,
+      "median_lat": -6.624411,
+      "median_long": 106.802212,
+      "median_price": 1800000000.0,
+      "median_price_per_m2": 11111111.111111112
+    },
+    {
+      "city": "Bogor",
+      "district": "Rumpin",
+      "count": 1,
+      "median_lat": -6.4566396,
+      "median_long": 106.6402451,
+      "median_price": 550000000.0,
+      "median_price_per_m2": 7638888.888888889
+    },
+    {
+      "city": "Bogor",
+      "district": "Semplak",
+      "count": 2,
+      "median_lat": -6.5446135,
+      "median_long": 106.7498216,
+      "median_price": 1125000000.0,
+      "median_price_per_m2": 11309291.430802263
+    },
+    {
+      "city": "Bogor",
+      "district": "Sempur",
+      "count": 1,
+      "median_lat": -6.58616,
+      "median_long": 106.7984435,
+      "median_price": 628000000.0,
+      "median_price_per_m2": 10466666.666666666
+    },
+    {
+      "city": "Bogor",
+      "district": "Sentul",
+      "count": 10,
+      "median_lat": -6.5183495,
+      "median_long": 106.8512789,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 8474254.742547426
+    },
+    {
+      "city": "Bogor",
+      "district": "Sentul City",
+      "count": 164,
+      "median_lat": -6.5183495,
+      "median_long": 106.8512789,
+      "median_price": 3165000000.0,
+      "median_price_per_m2": 11760385.005065855
+    },
+    {
+      "city": "Bogor",
+      "district": "Sindang Barang",
+      "count": 2,
+      "median_lat": -6.5757455,
+      "median_long": 106.7608894,
+      "median_price": 1114500000.0,
+      "median_price_per_m2": 11958024.976873266
+    },
+    {
+      "city": "Bogor",
+      "district": "Sukamaju",
+      "count": 1,
+      "median_lat": -6.451025,
+      "median_long": 107.048305,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Sukaraja",
+      "count": 6,
+      "median_lat": -6.577853,
+      "median_long": 106.8507965,
+      "median_price": 1695000000.0,
+      "median_price_per_m2": 15843137.25490196
+    },
+    {
+      "city": "Bogor",
+      "district": "Sukatani",
+      "count": 1,
+      "median_lat": -6.6087049,
+      "median_long": 106.8405749,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 14361702.127659574
+    },
+    {
+      "city": "Bogor",
+      "district": "Tajur",
+      "count": 2,
+      "median_lat": -6.629732,
+      "median_long": 106.824916,
+      "median_price": 904500000.0,
+      "median_price_per_m2": 11005851.063829787
+    },
+    {
+      "city": "Bogor",
+      "district": "Tajur Halang",
+      "count": 8,
+      "median_lat": -6.4696815,
+      "median_long": 106.76102,
+      "median_price": 447000000.0,
+      "median_price_per_m2": 7350000.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Taman Kencana",
+      "count": 1,
+      "median_lat": -6.5883119,
+      "median_long": 106.6552144,
+      "median_price": 4000000000.0,
+      "median_price_per_m2": 6289308.176100629
+    },
+    {
+      "city": "Bogor",
+      "district": "Tamansari",
+      "count": 2,
+      "median_lat": -6.6655435,
+      "median_long": 106.748246,
+      "median_price": 1157500000.0,
+      "median_price_per_m2": 7958333.333333334
+    },
+    {
+      "city": "Bogor",
+      "district": "Tanah Baru",
+      "count": 5,
+      "median_lat": -6.5768245,
+      "median_long": 106.820994,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 10714285.714285715
+    },
+    {
+      "city": "Bogor",
+      "district": "Tanah Sareal",
+      "count": 16,
+      "median_lat": -6.5726115,
+      "median_long": 106.8011015,
+      "median_price": 1395000000.0,
+      "median_price_per_m2": 9287500.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Tapos",
+      "count": 3,
+      "median_lat": -6.40158,
+      "median_long": 106.49494,
+      "median_price": 945000000.0,
+      "median_price_per_m2": 10000000.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Tegal Gundi",
+      "count": 1,
+      "median_lat": -6.5809899,
+      "median_long": 106.8144301,
+      "median_price": 3300000000.0,
+      "median_price_per_m2": 9401709.401709402
+    },
+    {
+      "city": "Bogor",
+      "district": "Tegallega",
+      "count": 1,
+      "median_lat": -6.597951,
+      "median_long": 106.810346,
+      "median_price": 2040000000.0,
+      "median_price_per_m2": 15937500.0
+    },
+    {
+      "city": "Bogor",
+      "district": "Tenjo",
+      "count": 1,
+      "median_lat": -6.372885,
+      "median_long": 106.4868765,
+      "median_price": 338000000.0,
+      "median_price_per_m2": 4694444.444444444
+    },
+    {
+      "city": "Depok",
+      "district": "Beji",
+      "count": 18,
+      "median_lat": -6.3723065,
+      "median_long": 106.818092,
+      "median_price": 1410000000.0,
+      "median_price_per_m2": 16255813.953488372
+    },
+    {
+      "city": "Depok",
+      "district": "Bojong Sari",
+      "count": 13,
+      "median_lat": -6.3994989,
+      "median_long": 106.7358134,
+      "median_price": 900000000.0,
+      "median_price_per_m2": 9345238.095238095
+    },
+    {
+      "city": "Depok",
+      "district": "Cibubur",
+      "count": 6,
+      "median_lat": -6.3605754,
+      "median_long": 106.9591808,
+      "median_price": 1200000000.0,
+      "median_price_per_m2": 11759545.753785387
+    },
+    {
+      "city": "Depok",
+      "district": "Cilangkap",
+      "count": 1,
+      "median_lat": -6.4302145,
+      "median_long": 106.87035,
+      "median_price": 506000000.0,
+      "median_price_per_m2": 12650000.0
+    },
+    {
+      "city": "Depok",
+      "district": "Cilodong",
+      "count": 22,
+      "median_lat": -6.4281714,
+      "median_long": 106.8368844,
+      "median_price": 762500000.0,
+      "median_price_per_m2": 10361842.105263159
+    },
+    {
+      "city": "Depok",
+      "district": "Cimanggis",
+      "count": 43,
+      "median_lat": -6.367494,
+      "median_long": 106.874766,
+      "median_price": 897000000.0,
+      "median_price_per_m2": 11940298.507462686
+    },
+    {
+      "city": "Depok",
+      "district": "Cinangka",
+      "count": 30,
+      "median_lat": -6.3703875,
+      "median_long": 106.7606085,
+      "median_price": 764000000.0,
+      "median_price_per_m2": 10653409.09090909
+    },
+    {
+      "city": "Depok",
+      "district": "Cinere",
+      "count": 59,
+      "median_lat": -6.332401,
+      "median_long": 106.7907829,
+      "median_price": 1680000000.0,
+      "median_price_per_m2": 14311926.605504587
+    },
+    {
+      "city": "Depok",
+      "district": "Cipayung",
+      "count": 6,
+      "median_lat": -6.4325705,
+      "median_long": 106.8031284,
+      "median_price": 745000000.0,
+      "median_price_per_m2": 7923850.574712643
+    },
+    {
+      "city": "Depok",
+      "district": "Cisalak",
+      "count": 1,
+      "median_lat": -6.386641,
+      "median_long": 106.8618735,
+      "median_price": 485000000.0,
+      "median_price_per_m2": 6736111.111111111
+    },
+    {
+      "city": "Depok",
+      "district": "Citayam",
+      "count": 18,
+      "median_lat": -6.4440036,
+      "median_long": 106.7442652,
+      "median_price": 371000000.0,
+      "median_price_per_m2": 5208333.333333334
+    },
+    {
+      "city": "Depok",
+      "district": "Gandul",
+      "count": 1,
+      "median_lat": -6.337565,
+      "median_long": 106.7914685,
+      "median_price": 1170000000.0,
+      "median_price_per_m2": 12580645.161290323
+    },
+    {
+      "city": "Depok",
+      "district": "Harjamukti",
+      "count": 3,
+      "median_lat": -6.3749655,
+      "median_long": 106.8971395,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 10694444.444444444
+    },
+    {
+      "city": "Depok",
+      "district": "Kelapa Dua",
+      "count": 4,
+      "median_lat": -6.3637317,
+      "median_long": 106.8430567,
+      "median_price": 1250000000.0,
+      "median_price_per_m2": 16541666.666666666
+    },
+    {
+      "city": "Depok",
+      "district": "Krukut",
+      "count": 4,
+      "median_lat": -6.3590135,
+      "median_long": 106.7902014,
+      "median_price": 880000000.0,
+      "median_price_per_m2": 12834440.227703985
+    },
+    {
+      "city": "Depok",
+      "district": "Kukusan",
+      "count": 2,
+      "median_lat": -6.3654336,
+      "median_long": 106.8190899,
+      "median_price": 1887500000.0,
+      "median_price_per_m2": 12220149.253731344
+    },
+    {
+      "city": "Depok",
+      "district": "Limo",
+      "count": 15,
+      "median_lat": -6.3663035,
+      "median_long": 106.7796109,
+      "median_price": 1500000000.0,
+      "median_price_per_m2": 12589285.714285715
+    },
+    {
+      "city": "Depok",
+      "district": "Margonda",
+      "count": 11,
+      "median_lat": -6.3792957,
+      "median_long": 106.8309995,
+      "median_price": 1560000000.0,
+      "median_price_per_m2": 13565217.391304348
+    },
+    {
+      "city": "Depok",
+      "district": "Pancoran Mas",
+      "count": 37,
+      "median_lat": -6.399113,
+      "median_long": 106.7999535,
+      "median_price": 799000000.0,
+      "median_price_per_m2": 10056179.775280898
+    },
+    {
+      "city": "Depok",
+      "district": "Pangkalan Jati",
+      "count": 3,
+      "median_lat": -6.3212495,
+      "median_long": 106.7884925,
+      "median_price": 2520000000.0,
+      "median_price_per_m2": 12580645.161290323
+    },
+    {
+      "city": "Depok",
+      "district": "Rangkapanjaya",
+      "count": 3,
+      "median_lat": -6.3992555,
+      "median_long": 106.7888555,
+      "median_price": 1100000000.0,
+      "median_price_per_m2": 10000000.0
+    },
+    {
+      "city": "Depok",
+      "district": "Sawangan",
+      "count": 62,
+      "median_lat": -6.397933,
+      "median_long": 106.7679611,
+      "median_price": 909000000.0,
+      "median_price_per_m2": 10464912.280701753
+    },
+    {
+      "city": "Depok",
+      "district": "Sukatani",
+      "count": 2,
+      "median_lat": -6.3942805,
+      "median_long": 106.888672,
+      "median_price": 910000000.0,
+      "median_price_per_m2": 10750000.0
+    },
+    {
+      "city": "Depok",
+      "district": "Sukmajaya",
+      "count": 15,
+      "median_lat": -6.3977255,
+      "median_long": 106.8427795,
+      "median_price": 900000000.0,
+      "median_price_per_m2": 12055555.555555556
+    },
+    {
+      "city": "Depok",
+      "district": "Tanah Baru",
+      "count": 7,
+      "median_lat": -6.3767379,
+      "median_long": 106.8025235,
+      "median_price": 1300000000.0,
+      "median_price_per_m2": 14795918.367346939
+    },
+    {
+      "city": "Depok",
+      "district": "Tapos",
+      "count": 10,
+      "median_lat": -6.4213209,
+      "median_long": 106.885539,
+      "median_price": 1110000000.0,
+      "median_price_per_m2": 8823170.731707316
+    },
+    {
+      "city": "Depok",
+      "district": "Tirtajaya",
+      "count": 2,
+      "median_lat": -6.4133935,
+      "median_long": 106.8282605,
+      "median_price": 913000000.0,
+      "median_price_per_m2": 12839285.714285715
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Angke",
+      "count": 1,
+      "median_lat": -6.145732,
+      "median_long": 106.795015,
+      "median_price": 1880000000.0,
+      "median_price_per_m2": 11750000.0
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Bojong Indah",
+      "count": 1,
+      "median_lat": -6.1611069,
+      "median_long": 106.7348295,
+      "median_price": 1370000000.0,
+      "median_price_per_m2": 11416666.666666666
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Citra Garden",
+      "count": 9,
+      "median_lat": -6.1424765,
+      "median_long": 106.7308695,
+      "median_price": 4600000000.0,
+      "median_price_per_m2": 22352941.17647059
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Daan Mogot",
+      "count": 1,
+      "median_lat": -6.1546969,
+      "median_long": 106.7373247,
+      "median_price": 3300000000.0,
+      "median_price_per_m2": 36666666.666666664
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Duri Kepa",
+      "count": 5,
+      "median_lat": -6.1762949,
+      "median_long": 106.774785,
+      "median_price": 1500000000.0,
+      "median_price_per_m2": 29230769.230769232
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Duri Kosambi",
+      "count": 1,
+      "median_lat": -6.1715045,
+      "median_long": 106.7144051,
+      "median_price": 2049999999.9999998,
+      "median_price_per_m2": 22777777.777777776
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Green Lake City",
+      "count": 16,
+      "median_lat": -6.1852561,
+      "median_long": 106.703769,
+      "median_price": 3050000000.0,
+      "median_price_per_m2": 24791666.666666664
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Green Ville",
+      "count": 1,
+      "median_lat": -6.1679095,
+      "median_long": 106.7712942,
+      "median_price": 6900000000.0,
+      "median_price_per_m2": 26538461.53846154
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Green garden",
+      "count": 1,
+      "median_lat": -6.1656736,
+      "median_long": 106.7582205,
+      "median_price": 3800000000.0,
+      "median_price_per_m2": 17272727.272727273
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Intercon",
+      "count": 5,
+      "median_lat": -6.1817884,
+      "median_long": 106.7086474,
+      "median_price": 15000000000.0,
+      "median_price_per_m2": 35294117.64705882
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Jelambar",
+      "count": 40,
+      "median_lat": -6.15966,
+      "median_long": 106.786205,
+      "median_price": 3000000000.0,
+      "median_price_per_m2": 27757092.19858156
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Joglo",
+      "count": 2,
+      "median_lat": -6.2185355,
+      "median_long": 106.7388849,
+      "median_price": 3150000000.0,
+      "median_price_per_m2": 19566052.22734255
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Kalideres",
+      "count": 1,
+      "median_lat": -6.1361466,
+      "median_long": 106.7088995,
+      "median_price": 2750000000.0,
+      "median_price_per_m2": 19097222.222222224
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Kebon Jeruk",
+      "count": 6,
+      "median_lat": -6.1915515,
+      "median_long": 106.765627,
+      "median_price": 920500000.0,
+      "median_price_per_m2": 27073529.411764704
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Kedoya Utara",
+      "count": 1,
+      "median_lat": -6.16744,
+      "median_long": 106.7613,
+      "median_price": 4500000000.0,
+      "median_price_per_m2": 16666666.666666666
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Kembangan",
+      "count": 4,
+      "median_lat": -6.1911406,
+      "median_long": 106.741305,
+      "median_price": 2900000000.0,
+      "median_price_per_m2": 23172966.781214207
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Kembangan Selatan",
+      "count": 1,
+      "median_lat": -6.184619,
+      "median_long": 106.737505,
+      "median_price": 2340000000.0,
+      "median_price_per_m2": 24123711.340206187
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Kota Bambu Utara",
+      "count": 1,
+      "median_lat": -6.1843594,
+      "median_long": 106.8024272,
+      "median_price": 7500000000.0,
+      "median_price_per_m2": 23076923.076923076
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Mangga Besar",
+      "count": 1,
+      "median_lat": -6.14496,
+      "median_long": 106.81793,
+      "median_price": 11000000000.0,
+      "median_price_per_m2": 43137254.90196078
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Meruya",
+      "count": 12,
+      "median_lat": -6.206715,
+      "median_long": 106.7328054,
+      "median_price": 2175000000.0,
+      "median_price_per_m2": 18700000.0
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Metland Puri",
+      "count": 4,
+      "median_lat": -6.1981251,
+      "median_long": 106.6919623,
+      "median_price": 3725000000.0,
+      "median_price_per_m2": 26250000.0
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Metro permata",
+      "count": 1,
+      "median_lat": -6.2020905,
+      "median_long": 106.7138787,
+      "median_price": 1450000000.0,
+      "median_price_per_m2": 16111111.111111112
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Palmerah",
+      "count": 3,
+      "median_lat": -6.1909945,
+      "median_long": 106.7963735,
+      "median_price": 1150000000.0,
+      "median_price_per_m2": 34848484.84848485
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Permata Buana",
+      "count": 25,
+      "median_lat": -6.1612309,
+      "median_long": 106.5361526,
+      "median_price": 5200000000.0,
+      "median_price_per_m2": 34027777.777777776
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Pos Pengumben",
+      "count": 1,
+      "median_lat": -6.2167348,
+      "median_long": 106.7685998,
+      "median_price": 800000000.0,
+      "median_price_per_m2": 15384615.384615384
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Puri Indah",
+      "count": 10,
+      "median_lat": -6.1866383,
+      "median_long": 106.7425049,
+      "median_price": 5050000000.0,
+      "median_price_per_m2": 30000000.0
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Puri Mansion",
+      "count": 6,
+      "median_lat": -6.1818421,
+      "median_long": 106.7217797,
+      "median_price": 3445000000.0,
+      "median_price_per_m2": 28708333.333333336
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Puri Media",
+      "count": 1,
+      "median_lat": -6.1845912,
+      "median_long": 106.7301751,
+      "median_price": 4500000000.0,
+      "median_price_per_m2": 27777777.777777776
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Sunrise Garden",
+      "count": 4,
+      "median_lat": -6.1691391,
+      "median_long": 106.7650135,
+      "median_price": 5650000000.0,
+      "median_price_per_m2": 22218468.46846847
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Taman Meruya",
+      "count": 1,
+      "median_lat": -6.1935444,
+      "median_long": 106.7419278,
+      "median_price": 3200000000.0,
+      "median_price_per_m2": 21333333.333333332
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Taman Palem",
+      "count": 1,
+      "median_lat": -6.2072993,
+      "median_long": 106.7266424,
+      "median_price": 1100000000.0,
+      "median_price_per_m2": 20000000.0
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Taman Ratu",
+      "count": 4,
+      "median_lat": -6.172144,
+      "median_long": 106.7675632,
+      "median_price": 2400000000.0,
+      "median_price_per_m2": 27121212.12121212
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Tamansari",
+      "count": 2,
+      "median_lat": -6.1461656,
+      "median_long": 106.8193746,
+      "median_price": 545000000.0,
+      "median_price_per_m2": 24772727.272727273
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Tambora",
+      "count": 1,
+      "median_lat": -6.1463209,
+      "median_long": 106.800685,
+      "median_price": 885000000.0,
+      "median_price_per_m2": 18437500.0
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Tanjung Duren",
+      "count": 4,
+      "median_lat": -6.175165,
+      "median_long": 106.784565,
+      "median_price": 1625000000.0,
+      "median_price_per_m2": 29265873.015873015
+    },
+    {
+      "city": "Jakarta Barat",
+      "district": "Tomang",
+      "count": 1,
+      "median_lat": -6.1728249,
+      "median_long": 106.7966555,
+      "median_price": 8500000000.0,
+      "median_price_per_m2": 24566473.988439307
+    },
+    {
+      "city": "Jakarta Pusat",
+      "district": "Bendungan Hilir",
+      "count": 1,
+      "median_lat": -6.208804,
+      "median_long": 106.8087699,
+      "median_price": 17500000000.0,
+      "median_price_per_m2": 46542553.19148936
+    },
+    {
+      "city": "Jakarta Pusat",
+      "district": "Cempaka Putih",
+      "count": 10,
+      "median_lat": -6.181269,
+      "median_long": 106.8670735,
+      "median_price": 5400000000.0,
+      "median_price_per_m2": 27506188.118811883
+    },
+    {
+      "city": "Jakarta Pusat",
+      "district": "Cikini",
+      "count": 1,
+      "median_lat": -6.1920605,
+      "median_long": 106.839242,
+      "median_price": 50000000000.0,
+      "median_price_per_m2": 96711798.83945842
+    },
+    {
+      "city": "Jakarta Pusat",
+      "district": "Kemayoran",
+      "count": 5,
+      "median_lat": -6.1627705,
+      "median_long": 106.859259,
+      "median_price": 500000000.0,
+      "median_price_per_m2": 19777777.777777776
+    },
+    {
+      "city": "Jakarta Pusat",
+      "district": "Menteng",
+      "count": 3,
+      "median_lat": -6.195169,
+      "median_long": 106.838157,
+      "median_price": 45000000000.0,
+      "median_price_per_m2": 75757575.75757575
+    },
+    {
+      "city": "Jakarta Pusat",
+      "district": "Pasar Baru",
+      "count": 1,
+      "median_lat": -6.16634,
+      "median_long": 106.8339056,
+      "median_price": 568000000.0,
+      "median_price_per_m2": 27047619.04761905
+    },
+    {
+      "city": "Jakarta Pusat",
+      "district": "Petojo",
+      "count": 1,
+      "median_lat": -6.1653934,
+      "median_long": 106.81565,
+      "median_price": 17000000000.0,
+      "median_price_per_m2": 56105610.56105611
+    },
+    {
+      "city": "Jakarta Pusat",
+      "district": "Senen",
+      "count": 1,
+      "median_lat": -6.184885,
+      "median_long": 106.8454394,
+      "median_price": 451000000.0,
+      "median_price_per_m2": 22550000.0
+    },
+    {
+      "city": "Jakarta Pusat",
+      "district": "Sumur Batu",
+      "count": 1,
+      "median_lat": -6.1629089,
+      "median_long": 106.872291,
+      "median_price": 477000000.0,
+      "median_price_per_m2": 21681818.181818184
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Ampera",
+      "count": 5,
+      "median_lat": -6.2836594,
+      "median_long": 106.819175,
+      "median_price": 15500000000.0,
+      "median_price_per_m2": 25316455.69620253
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Antasari",
+      "count": 1,
+      "median_lat": -6.2761938,
+      "median_long": 106.8083653,
+      "median_price": 25000000000.0,
+      "median_price_per_m2": 20644095.78860446
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Bangka",
+      "count": 1,
+      "median_lat": -6.2640194,
+      "median_long": 106.817415,
+      "median_price": 10500000000.0,
+      "median_price_per_m2": 40384615.384615384
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Bintaro",
+      "count": 9,
+      "median_lat": -6.270389,
+      "median_long": 106.76168,
+      "median_price": 4000000000.0,
+      "median_price_per_m2": 16203703.703703703
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Ciganjur",
+      "count": 4,
+      "median_lat": -6.33345,
+      "median_long": 106.810658,
+      "median_price": 1925000000.0,
+      "median_price_per_m2": 21153381.642512076
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Cilandak",
+      "count": 15,
+      "median_lat": -6.2898024,
+      "median_long": 106.7903519,
+      "median_price": 5000000000.0,
+      "median_price_per_m2": 32467532.467532467
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Cinere",
+      "count": 1,
+      "median_lat": -6.332401,
+      "median_long": 106.7907829,
+      "median_price": 3200000000.0,
+      "median_price_per_m2": 13333333.333333334
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Cipete",
+      "count": 11,
+      "median_lat": -6.2725851,
+      "median_long": 106.8055434,
+      "median_price": 8050000000.000001,
+      "median_price_per_m2": 21994047.61904762
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Duren Tiga",
+      "count": 2,
+      "median_lat": -6.256225,
+      "median_long": 106.8366114,
+      "median_price": 7700000000.0,
+      "median_price_per_m2": 31296320.951493368
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Fatmawati",
+      "count": 1,
+      "median_lat": -6.2811796,
+      "median_long": 106.7962426,
+      "median_price": 4099999999.9999995,
+      "median_price_per_m2": 37962962.962962955
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Gandaria",
+      "count": 4,
+      "median_lat": -6.2714749,
+      "median_long": 106.7914251,
+      "median_price": 5100000000.0,
+      "median_price_per_m2": 29648784.775039718
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Gatot Subroto",
+      "count": 1,
+      "median_lat": -6.2258572,
+      "median_long": 106.8170539,
+      "median_price": 14500000000.0,
+      "median_price_per_m2": 28431372.54901961
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Jagakarsa",
+      "count": 39,
+      "median_lat": -6.3304165,
+      "median_long": 106.8254635,
+      "median_price": 2500000000.0,
+      "median_price_per_m2": 20833333.333333332
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Jati Padang",
+      "count": 3,
+      "median_lat": -6.2890659,
+      "median_long": 106.8308155,
+      "median_price": 16000000000.0,
+      "median_price_per_m2": 21857923.49726776
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Kalibata",
+      "count": 2,
+      "median_lat": -6.2652874,
+      "median_long": 106.8391414,
+      "median_price": 4050000000.0,
+      "median_price_per_m2": 19074074.074074075
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Kebagusan",
+      "count": 4,
+      "median_lat": -6.3092895,
+      "median_long": 106.831021,
+      "median_price": 3350000000.0,
+      "median_price_per_m2": 19349011.299435027
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Kebayoran Baru",
+      "count": 10,
+      "median_lat": -6.243219,
+      "median_long": 106.8013404,
+      "median_price": 13500000000.0,
+      "median_price_per_m2": 47871240.60150376
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Kebayoran Lama",
+      "count": 2,
+      "median_lat": -6.249321,
+      "median_long": 106.7803815,
+      "median_price": 8750000000.0,
+      "median_price_per_m2": 21264097.7443609
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Kemang",
+      "count": 33,
+      "median_lat": -6.2777833,
+      "median_long": 106.8114224,
+      "median_price": 15000000000.0,
+      "median_price_per_m2": 29758308.157099698
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Lebak Bulus",
+      "count": 14,
+      "median_lat": -6.3026685,
+      "median_long": 106.7784585,
+      "median_price": 5025000000.0,
+      "median_price_per_m2": 23064842.95845998
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Mampang Prapatan",
+      "count": 1,
+      "median_lat": -6.2502848,
+      "median_long": 106.8220155,
+      "median_price": 11200000000.0,
+      "median_price_per_m2": 45344129.55465587
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Pancoran",
+      "count": 2,
+      "median_lat": -6.2579475,
+      "median_long": 106.8436415,
+      "median_price": 12200000000.0,
+      "median_price_per_m2": 24955617.397979993
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Pasar Minggu",
+      "count": 3,
+      "median_lat": -6.2898155,
+      "median_long": 106.8390761,
+      "median_price": 3000000000.0,
+      "median_price_per_m2": 24590163.93442623
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Pejaten",
+      "count": 5,
+      "median_lat": -6.2726549,
+      "median_long": 106.833565,
+      "median_price": 4400000000.0,
+      "median_price_per_m2": 27160493.827160493
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Pengadegan",
+      "count": 1,
+      "median_lat": -6.2502299,
+      "median_long": 106.855344,
+      "median_price": 3770000000.0,
+      "median_price_per_m2": 31157024.79338843
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Permata Hijau",
+      "count": 4,
+      "median_lat": -6.2223439,
+      "median_long": 106.7862716,
+      "median_price": 9875000000.0,
+      "median_price_per_m2": 30572220.57222057
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Pondok Indah",
+      "count": 9,
+      "median_lat": -6.2647637,
+      "median_long": 106.7781785,
+      "median_price": 14000000000.0,
+      "median_price_per_m2": 39087947.882736154
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Radio Dalam",
+      "count": 1,
+      "median_lat": -6.2564755,
+      "median_long": 106.7900169,
+      "median_price": 8000000000.0,
+      "median_price_per_m2": 31250000.0
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Ragunan",
+      "count": 1,
+      "median_lat": -6.2968285,
+      "median_long": 106.8212856,
+      "median_price": 3900000000.0,
+      "median_price_per_m2": 20000000.0
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Sektor 3A-Bintaro",
+      "count": 1,
+      "median_lat": -6.2844612,
+      "median_long": 106.7018836,
+      "median_price": 3800000000.0,
+      "median_price_per_m2": 14615384.615384616
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Senayan",
+      "count": 1,
+      "median_lat": -6.2264329,
+      "median_long": 106.808521,
+      "median_price": 21500000000.0,
+      "median_price_per_m2": 87755102.04081632
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Senopati",
+      "count": 2,
+      "median_lat": -6.2302533,
+      "median_long": 106.8067454,
+      "median_price": 32500000000.0,
+      "median_price_per_m2": 98731884.05797102
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "TB Simatupang",
+      "count": 1,
+      "median_lat": -6.2965355,
+      "median_long": 106.8275431,
+      "median_price": 2109999999.9999998,
+      "median_price_per_m2": 25421686.74698795
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Tanah Kusir",
+      "count": 2,
+      "median_lat": -6.2606016,
+      "median_long": 106.7850263,
+      "median_price": 9725000000.0,
+      "median_price_per_m2": 17093231.52337858
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Tanjung Barat",
+      "count": 3,
+      "median_lat": -6.3070999,
+      "median_long": 106.8483669,
+      "median_price": 11000000000.0,
+      "median_price_per_m2": 23157894.736842107
+    },
+    {
+      "city": "Jakarta Selatan",
+      "district": "Tebet",
+      "count": 6,
+      "median_lat": -6.225523,
+      "median_long": 106.850764,
+      "median_price": 20250000000.0,
+      "median_price_per_m2": 42068483.57791754
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Cakung",
+      "count": 12,
+      "median_lat": -6.185467,
+      "median_long": 106.9361121,
+      "median_price": 2000000000.0,
+      "median_price_per_m2": 19523809.523809522
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Cawang",
+      "count": 1,
+      "median_lat": -6.25092,
+      "median_long": 106.8672909,
+      "median_price": 2550000000.0,
+      "median_price_per_m2": 17586206.896551725
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Cibubur",
+      "count": 4,
+      "median_lat": -6.3552216,
+      "median_long": 106.8821299,
+      "median_price": 1090000000.0,
+      "median_price_per_m2": 11726242.37140366
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Cipinang",
+      "count": 8,
+      "median_lat": -6.2080499,
+      "median_long": 106.891185,
+      "median_price": 1615000000.0,
+      "median_price_per_m2": 28619281.04575163
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Ciracas",
+      "count": 1,
+      "median_lat": -6.3289265,
+      "median_long": 106.878975,
+      "median_price": 919000000.0,
+      "median_price_per_m2": 13318840.579710145
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Duren Sawit",
+      "count": 6,
+      "median_lat": -6.234365,
+      "median_long": 106.91659,
+      "median_price": 2610000000.0,
+      "median_price_per_m2": 15302144.24951267
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Jatinegara",
+      "count": 5,
+      "median_lat": -6.229275,
+      "median_long": 106.8762175,
+      "median_price": 2200000000.0,
+      "median_price_per_m2": 20370370.37037037
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Jatiwaringin",
+      "count": 2,
+      "median_lat": -6.2650644,
+      "median_long": 106.9112047,
+      "median_price": 1235000000.0,
+      "median_price_per_m2": 14911347.517730497
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Kayu Putih",
+      "count": 1,
+      "median_lat": -6.1782965,
+      "median_long": 106.8848196,
+      "median_price": 6500000000.0,
+      "median_price_per_m2": 25000000.0
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Kramat Jati",
+      "count": 1,
+      "median_lat": -6.27475,
+      "median_long": 106.865344,
+      "median_price": 1600000000.0,
+      "median_price_per_m2": 23529411.76470588
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Lubang Buaya",
+      "count": 1,
+      "median_lat": -6.2948271,
+      "median_long": 106.905165,
+      "median_price": 1050000000.0,
+      "median_price_per_m2": 18750000.0
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Matraman",
+      "count": 4,
+      "median_lat": -6.20383,
+      "median_long": 106.8620266,
+      "median_price": 693500000.0,
+      "median_price_per_m2": 22354166.666666664
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Pasar Rebo",
+      "count": 1,
+      "median_lat": -6.3249584,
+      "median_long": 106.855766,
+      "median_price": 2000000000.0,
+      "median_price_per_m2": 20408163.265306123
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Pinang Ranti",
+      "count": 1,
+      "median_lat": -6.288705,
+      "median_long": 106.8853651,
+      "median_price": 565000000.0,
+      "median_price_per_m2": 17656250.0
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Pondok Bambu",
+      "count": 1,
+      "median_lat": -6.235135,
+      "median_long": 106.9004,
+      "median_price": 1300000000.0,
+      "median_price_per_m2": 18309859.15492958
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Pondok Kelapa",
+      "count": 2,
+      "median_lat": -6.2406884,
+      "median_long": 106.9331535,
+      "median_price": 3150000000.0,
+      "median_price_per_m2": 26736451.47738412
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Pulo Gadung",
+      "count": 8,
+      "median_lat": -6.1907914,
+      "median_long": 106.8916284,
+      "median_price": 858500000.0,
+      "median_price_per_m2": 24052556.81818182
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Pulomas",
+      "count": 1,
+      "median_lat": -6.1767958,
+      "median_long": 106.8790112,
+      "median_price": 4000000000.0,
+      "median_price_per_m2": 13513513.513513513
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Raffles Hills",
+      "count": 1,
+      "median_lat": -6.3770385,
+      "median_long": 106.9015974,
+      "median_price": 1550000000.0,
+      "median_price_per_m2": 14351851.851851853
+    },
+    {
+      "city": "Jakarta Timur",
+      "district": "Rawamangun",
+      "count": 11,
+      "median_lat": -6.195829,
+      "median_long": 106.8821799,
+      "median_price": 2500000000.0,
+      "median_price_per_m2": 26000000.0
+    },
+    {
+      "city": "Jakarta Utara",
+      "district": "Kelapa Gading",
+      "count": 12,
+      "median_lat": -6.1596905,
+      "median_long": 106.9005624,
+      "median_price": 14500000000.0,
+      "median_price_per_m2": 36062378.16764133
+    },
+    {
+      "city": "Jakarta Utara",
+      "district": "Koja",
+      "count": 1,
+      "median_lat": -6.1204935,
+      "median_long": 106.9062345,
+      "median_price": 725000000.0,
+      "median_price_per_m2": 21323529.411764707
+    },
+    {
+      "city": "Jakarta Utara",
+      "district": "Muara Karang",
+      "count": 2,
+      "median_lat": -6.116632,
+      "median_long": 106.7795128,
+      "median_price": 7100000000.0,
+      "median_price_per_m2": 29166666.666666664
+    },
+    {
+      "city": "Jakarta Utara",
+      "district": "Pantai Indah Kapuk",
+      "count": 85,
+      "median_lat": -6.1024783,
+      "median_long": 106.7411903,
+      "median_price": 10400000000.0,
+      "median_price_per_m2": 40000000.0
+    },
+    {
+      "city": "Jakarta Utara",
+      "district": "Pantai Mutiara",
+      "count": 4,
+      "median_lat": -6.10988,
+      "median_long": 106.7868922,
+      "median_price": 21750000000.0,
+      "median_price_per_m2": 35089285.71428572
+    },
+    {
+      "city": "Jakarta Utara",
+      "district": "Pluit",
+      "count": 5,
+      "median_lat": -6.1096059,
+      "median_long": 106.7846671,
+      "median_price": 9000000000.0,
+      "median_price_per_m2": 31250000.0
+    },
+    {
+      "city": "Jakarta Utara",
+      "district": "Sunter",
+      "count": 4,
+      "median_lat": -6.1371245,
+      "median_long": 106.863379,
+      "median_price": 2925000000.0,
+      "median_price_per_m2": 26665725.578769058
+    },
+    {
+      "city": "Jakarta Utara",
+      "district": "Taman Grisenda",
+      "count": 1,
+      "median_lat": -6.1324614,
+      "median_long": 106.75678,
+      "median_price": 4500000000.0,
+      "median_price_per_m2": 37500000.0
+    },
+    {
+      "city": "Jakarta Utara",
+      "district": "Tanjung Priok",
+      "count": 2,
+      "median_lat": -6.127665,
+      "median_long": 106.8706644,
+      "median_price": 500000000.0,
+      "median_price_per_m2": 22247023.80952381
+    },
+    {
+      "city": "Tangerang",
+      "district": "Alam Sutera",
+      "count": 75,
+      "median_lat": -6.2623791,
+      "median_long": 106.5220235,
+      "median_price": 4269999999.9999995,
+      "median_price_per_m2": 31250000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD",
+      "count": 73,
+      "median_lat": -6.3007333,
+      "median_long": 106.586126,
+      "median_price": 3000000000.0,
+      "median_price_per_m2": 24375000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Anggrek Loka",
+      "count": 1,
+      "median_lat": -6.3007853,
+      "median_long": 106.6695483,
+      "median_price": 8000000000.0,
+      "median_price_per_m2": 10309278.350515464
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Avani",
+      "count": 2,
+      "median_lat": -6.3219335,
+      "median_long": 106.6494651,
+      "median_price": 3650000000.0,
+      "median_price_per_m2": 16424242.424242426
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Bukit Golf",
+      "count": 1,
+      "median_lat": -6.2866417,
+      "median_long": 106.6570663,
+      "median_price": 27000000000.0,
+      "median_price_per_m2": 33707865.16853932
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD City",
+      "count": 67,
+      "median_lat": -6.3007333,
+      "median_long": 106.586126,
+      "median_price": 3100000000.0,
+      "median_price_per_m2": 24375000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD De Park",
+      "count": 9,
+      "median_lat": -6.2894318,
+      "median_long": 106.6344454,
+      "median_price": 12500000000.0,
+      "median_price_per_m2": 26371308.016877636
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Delatinos",
+      "count": 9,
+      "median_lat": -6.3218075,
+      "median_long": 106.6720399,
+      "median_price": 3200000000.0,
+      "median_price_per_m2": 20763888.888888888
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Duta Bintaro",
+      "count": 1,
+      "median_lat": -6.2299498,
+      "median_long": 106.665921,
+      "median_price": 4000000000.0,
+      "median_price_per_m2": 26666666.666666668
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Eminent",
+      "count": 5,
+      "median_lat": -6.2951519,
+      "median_long": 106.6310566,
+      "median_price": 3200000000.0,
+      "median_price_per_m2": 25185185.185185187
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Foresta",
+      "count": 6,
+      "median_lat": -6.2913776,
+      "median_long": 106.636332,
+      "median_price": 3900000000.0,
+      "median_price_per_m2": 22011126.893939395
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Giri Loka",
+      "count": 5,
+      "median_lat": -6.2889368,
+      "median_long": 106.6761586,
+      "median_price": 8750000000.0,
+      "median_price_per_m2": 13013698.630136987
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Graha Raya",
+      "count": 1,
+      "median_lat": -6.2596629,
+      "median_long": 106.6161246,
+      "median_price": 1950000000.0,
+      "median_price_per_m2": 18932038.834951457
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Green Cove",
+      "count": 1,
+      "median_lat": -6.3012729,
+      "median_long": 106.656626,
+      "median_price": 6250000000.0,
+      "median_price_per_m2": 26041666.666666668
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Green Wich",
+      "count": 4,
+      "median_lat": -6.2761896,
+      "median_long": 106.6298794,
+      "median_price": 2480000000.0,
+      "median_price_per_m2": 30925925.925925925
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Griya Loka",
+      "count": 3,
+      "median_lat": -6.2981157,
+      "median_long": 106.6675873,
+      "median_price": 2900000000.0,
+      "median_price_per_m2": 19444444.444444444
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Kencana Loka",
+      "count": 7,
+      "median_lat": -6.3132214,
+      "median_long": 106.6534347,
+      "median_price": 2900000000.0,
+      "median_price_per_m2": 16000000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Nusaloka",
+      "count": 10,
+      "median_lat": -6.1875153,
+      "median_long": 106.5186857,
+      "median_price": 1970000000.0,
+      "median_price_per_m2": 17009803.92156863
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Provance Parkland",
+      "count": 1,
+      "median_lat": -6.2882374,
+      "median_long": 106.6658586,
+      "median_price": 800000000.0,
+      "median_price_per_m2": 13333333.333333334
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Puspita Loka",
+      "count": 4,
+      "median_lat": -6.2918455,
+      "median_long": 106.6727246,
+      "median_price": 4375000000.0,
+      "median_price_per_m2": 15012161.751292184
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Residence One",
+      "count": 2,
+      "median_lat": -6.2765101,
+      "median_long": 106.6627504,
+      "median_price": 2310000000.0,
+      "median_price_per_m2": 18668981.48148148
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Sevilla",
+      "count": 3,
+      "median_lat": -6.314782,
+      "median_long": 106.6853785,
+      "median_price": 3400000000.0,
+      "median_price_per_m2": 18750000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Taman Giri Loka",
+      "count": 1,
+      "median_lat": -6.2889368,
+      "median_long": 106.6741201,
+      "median_price": 4500000000.0,
+      "median_price_per_m2": 14240506.329113925
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD Telaga Golf",
+      "count": 1,
+      "median_lat": -6.2924768,
+      "median_long": 106.6612729,
+      "median_price": 12500000000.0,
+      "median_price_per_m2": 17857142.85714286
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD The Green",
+      "count": 2,
+      "median_lat": -6.3096315,
+      "median_long": 106.667028,
+      "median_price": 2625000000.0,
+      "median_price_per_m2": 22550505.05050505
+    },
+    {
+      "city": "Tangerang",
+      "district": "BSD The Icon",
+      "count": 8,
+      "median_lat": -6.3147526,
+      "median_long": 106.6454227,
+      "median_price": 4100000000.0,
+      "median_price_per_m2": 21407085.561497327
+    },
+    {
+      "city": "Tangerang",
+      "district": "Babakan",
+      "count": 2,
+      "median_lat": -6.1908935,
+      "median_long": 106.6359705,
+      "median_price": 942500000.0,
+      "median_price_per_m2": 15351562.5
+    },
+    {
+      "city": "Tangerang",
+      "district": "Bakti Jaya",
+      "count": 2,
+      "median_lat": -6.3538565,
+      "median_long": 106.7092116,
+      "median_price": 657500000.0,
+      "median_price_per_m2": 9972426.470588235
+    },
+    {
+      "city": "Tangerang",
+      "district": "Balaraja",
+      "count": 3,
+      "median_lat": -6.2001801,
+      "median_long": 106.4368779,
+      "median_price": 580000000.0,
+      "median_price_per_m2": 9166666.666666666
+    },
+    {
+      "city": "Tangerang",
+      "district": "Banjar Wijaya",
+      "count": 4,
+      "median_lat": -6.1934218,
+      "median_long": 106.6537557,
+      "median_price": 2625000000.0,
+      "median_price_per_m2": 15826388.888888888
+    },
+    {
+      "city": "Tangerang",
+      "district": "Batu Ceper",
+      "count": 1,
+      "median_lat": -6.1646724,
+      "median_long": 106.6698559,
+      "median_price": 920000000.0,
+      "median_price_per_m2": 15333333.333333334
+    },
+    {
+      "city": "Tangerang",
+      "district": "Benda",
+      "count": 1,
+      "median_lat": -6.1259024,
+      "median_long": 106.6651845,
+      "median_price": 1790000000.0,
+      "median_price_per_m2": 35800000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Bitung",
+      "count": 2,
+      "median_lat": -6.232532,
+      "median_long": 106.5448721,
+      "median_price": 1185000000.0,
+      "median_price_per_m2": 12595238.095238095
+    },
+    {
+      "city": "Tangerang",
+      "district": "Ciater",
+      "count": 3,
+      "median_lat": -6.3202895,
+      "median_long": 106.692355,
+      "median_price": 1000000000.0,
+      "median_price_per_m2": 16250000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Cibodas",
+      "count": 2,
+      "median_lat": -6.2035316,
+      "median_long": 106.6084805,
+      "median_price": 1335000000.0,
+      "median_price_per_m2": 13000000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Cihuni",
+      "count": 1,
+      "median_lat": -6.2601886,
+      "median_long": 106.6402949,
+      "median_price": 15000000000.0,
+      "median_price_per_m2": 33333333.333333332
+    },
+    {
+      "city": "Tangerang",
+      "district": "Cikokol",
+      "count": 5,
+      "median_lat": -6.2058045,
+      "median_long": 106.6332435,
+      "median_price": 1440000000.0,
+      "median_price_per_m2": 12000000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Cikupa",
+      "count": 23,
+      "median_lat": -6.217129,
+      "median_long": 106.5131048,
+      "median_price": 1400000000.0,
+      "median_price_per_m2": 11388888.888888888
+    },
+    {
+      "city": "Tangerang",
+      "district": "Cikupa Citra Raya",
+      "count": 30,
+      "median_lat": -6.2452287,
+      "median_long": 106.5037491,
+      "median_price": 929500000.0,
+      "median_price_per_m2": 8750000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Ciledug",
+      "count": 8,
+      "median_lat": -6.240094,
+      "median_long": 106.704859,
+      "median_price": 1545000000.0,
+      "median_price_per_m2": 19664285.714285716
+    },
+    {
+      "city": "Tangerang",
+      "district": "Cimone",
+      "count": 2,
+      "median_lat": -6.1907014,
+      "median_long": 106.6104694,
+      "median_price": 770000000.0,
+      "median_price_per_m2": 9457390.64856712
+    },
+    {
+      "city": "Tangerang",
+      "district": "Cipadu",
+      "count": 3,
+      "median_lat": -6.2392745,
+      "median_long": 106.7351095,
+      "median_price": 1800000000.0,
+      "median_price_per_m2": 21472392.63803681
+    },
+    {
+      "city": "Tangerang",
+      "district": "Cipondoh",
+      "count": 18,
+      "median_lat": -6.1829669,
+      "median_long": 106.682727,
+      "median_price": 1335000000.0,
+      "median_price_per_m2": 17222222.222222224
+    },
+    {
+      "city": "Tangerang",
+      "district": "Cireundeu",
+      "count": 3,
+      "median_lat": -6.3049949,
+      "median_long": 106.41202,
+      "median_price": 4500000000.0,
+      "median_price_per_m2": 9915611.814345991
+    },
+    {
+      "city": "Tangerang",
+      "district": "Cisauk",
+      "count": 5,
+      "median_lat": -6.327523,
+      "median_long": 106.6249784,
+      "median_price": 800000000.0,
+      "median_price_per_m2": 12142857.142857144
+    },
+    {
+      "city": "Tangerang",
+      "district": "Curug",
+      "count": 18,
+      "median_lat": -6.2368145,
+      "median_long": 106.566375,
+      "median_price": 837500000.0,
+      "median_price_per_m2": 10555555.555555556
+    },
+    {
+      "city": "Tangerang",
+      "district": "Duta Garden",
+      "count": 1,
+      "median_lat": -6.1448329,
+      "median_long": 106.6802513,
+      "median_price": 1100000000.0,
+      "median_price_per_m2": 14285714.285714285
+    },
+    {
+      "city": "Tangerang",
+      "district": "Gading Serpong",
+      "count": 85,
+      "median_lat": -6.2433511,
+      "median_long": 106.6174456,
+      "median_price": 2900000000.0,
+      "median_price_per_m2": 20833333.333333332
+    },
+    {
+      "city": "Tangerang",
+      "district": "Gading Serpong Andalucia",
+      "count": 1,
+      "median_lat": -6.2655288,
+      "median_long": 106.6088126,
+      "median_price": 3500000000.0,
+      "median_price_per_m2": 24305555.555555556
+    },
+    {
+      "city": "Tangerang",
+      "district": "Gading Serpong IL Lago",
+      "count": 4,
+      "median_lat": -6.2617616,
+      "median_long": 106.555366,
+      "median_price": 4695000000.0,
+      "median_price_per_m2": 26083333.333333336
+    },
+    {
+      "city": "Tangerang",
+      "district": "Gading Serpong L Agricola",
+      "count": 1,
+      "median_lat": -6.2523231,
+      "median_long": 106.4879949,
+      "median_price": 3300000000.0,
+      "median_price_per_m2": 13095238.095238095
+    },
+    {
+      "city": "Tangerang",
+      "district": "Gading Serpong Pondok Hijau Golf",
+      "count": 5,
+      "median_lat": -6.2475416,
+      "median_long": 106.6106859,
+      "median_price": 11900000000.0,
+      "median_price_per_m2": 25641025.64102564
+    },
+    {
+      "city": "Tangerang",
+      "district": "Gading Serpong Samara Village",
+      "count": 1,
+      "median_lat": -6.2714315,
+      "median_long": 106.6211152,
+      "median_price": 1550000000.0,
+      "median_price_per_m2": 25833333.333333332
+    },
+    {
+      "city": "Tangerang",
+      "district": "Gading Serpong Scientia Garden",
+      "count": 2,
+      "median_lat": -6.2606197,
+      "median_long": 106.6140258,
+      "median_price": 2775000000.0,
+      "median_price_per_m2": 21759259.259259257
+    },
+    {
+      "city": "Tangerang",
+      "district": "Gading Serpong The Spring",
+      "count": 2,
+      "median_lat": -6.268021,
+      "median_long": 106.6385677,
+      "median_price": 3525000000.0,
+      "median_price_per_m2": 27539062.5
+    },
+    {
+      "city": "Tangerang",
+      "district": "Graha Raya",
+      "count": 9,
+      "median_lat": -6.2327938,
+      "median_long": 106.6804959,
+      "median_price": 1490000000.0,
+      "median_price_per_m2": 14910714.285714285
+    },
+    {
+      "city": "Tangerang",
+      "district": "Jatake",
+      "count": 1,
+      "median_lat": -6.201491,
+      "median_long": 106.57371,
+      "median_price": 875000000.0,
+      "median_price_per_m2": 11666666.666666666
+    },
+    {
+      "city": "Tangerang",
+      "district": "Jelupang",
+      "count": 1,
+      "median_lat": -6.2658959,
+      "median_long": 106.668092,
+      "median_price": 1300000000.0,
+      "median_price_per_m2": 11304347.826086957
+    },
+    {
+      "city": "Tangerang",
+      "district": "Jombang",
+      "count": 1,
+      "median_lat": -6.2966149,
+      "median_long": 106.7046009,
+      "median_price": 588000000.0,
+      "median_price_per_m2": 8166666.666666667
+    },
+    {
+      "city": "Tangerang",
+      "district": "Karang Tengah",
+      "count": 6,
+      "median_lat": -6.2096499,
+      "median_long": 106.7087085,
+      "median_price": 2940000000.0,
+      "median_price_per_m2": 26041666.666666668
+    },
+    {
+      "city": "Tangerang",
+      "district": "Karawaci",
+      "count": 12,
+      "median_lat": -6.1828701,
+      "median_long": 106.617579,
+      "median_price": 949500000.0,
+      "median_price_per_m2": 13187500.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Kelapa Dua",
+      "count": 13,
+      "median_lat": -6.2392714,
+      "median_long": 106.61373,
+      "median_price": 825000000.0,
+      "median_price_per_m2": 11000000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Kreo",
+      "count": 3,
+      "median_lat": -6.2299325,
+      "median_long": 106.739659,
+      "median_price": 5560000000.0,
+      "median_price_per_m2": 17714285.714285713
+    },
+    {
+      "city": "Tangerang",
+      "district": "Kresek",
+      "count": 1,
+      "median_lat": -6.148555,
+      "median_long": 106.4023145,
+      "median_price": 3600000000.0,
+      "median_price_per_m2": 12949640.287769783
+    },
+    {
+      "city": "Tangerang",
+      "district": "Larangan",
+      "count": 5,
+      "median_lat": -6.2382291,
+      "median_long": 106.733237,
+      "median_price": 1590000000.0,
+      "median_price_per_m2": 15000000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Lengkong Kulon",
+      "count": 2,
+      "median_lat": -6.2834535,
+      "median_long": 106.638775,
+      "median_price": 770000000.0,
+      "median_price_per_m2": 9457390.64856712
+    },
+    {
+      "city": "Tangerang",
+      "district": "Lippo Karawaci",
+      "count": 12,
+      "median_lat": -6.2294561,
+      "median_long": 106.6089754,
+      "median_price": 1250000000.0,
+      "median_price_per_m2": 11666666.666666668
+    },
+    {
+      "city": "Tangerang",
+      "district": "Metro Permata",
+      "count": 1,
+      "median_lat": -6.2020905,
+      "median_long": 106.7138787,
+      "median_price": 1300000000.0,
+      "median_price_per_m2": 23214285.714285713
+    },
+    {
+      "city": "Tangerang",
+      "district": "Modernland",
+      "count": 8,
+      "median_lat": -6.1878658,
+      "median_long": 106.5186859,
+      "median_price": 1650000000.0,
+      "median_price_per_m2": 13703703.703703705
+    },
+    {
+      "city": "Tangerang",
+      "district": "Pagedangan",
+      "count": 8,
+      "median_lat": -6.2971785,
+      "median_long": 106.6157741,
+      "median_price": 2760000000.0,
+      "median_price_per_m2": 14786749.482401656
+    },
+    {
+      "city": "Tangerang",
+      "district": "Panongan",
+      "count": 3,
+      "median_lat": -6.2776781,
+      "median_long": 106.52304,
+      "median_price": 520000000.0,
+      "median_price_per_m2": 6944444.444444444
+    },
+    {
+      "city": "Tangerang",
+      "district": "Parigi",
+      "count": 1,
+      "median_lat": -6.274505,
+      "median_long": 106.697097,
+      "median_price": 1250000000.0,
+      "median_price_per_m2": 15625000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Pasar Kemis",
+      "count": 3,
+      "median_lat": -6.1611551,
+      "median_long": 106.5572155,
+      "median_price": 818000000.0,
+      "median_price_per_m2": 10000000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Pengasinan",
+      "count": 1,
+      "median_lat": -6.423257,
+      "median_long": 106.7373753,
+      "median_price": 900000000.0,
+      "median_price_per_m2": 11111111.111111112
+    },
+    {
+      "city": "Tangerang",
+      "district": "Pesanggrahan",
+      "count": 1,
+      "median_lat": -6.254297,
+      "median_long": 106.755188,
+      "median_price": 1780000000.0,
+      "median_price_per_m2": 18163265.30612245
+    },
+    {
+      "city": "Tangerang",
+      "district": "Pinang",
+      "count": 7,
+      "median_lat": -6.2135586,
+      "median_long": 106.6622314,
+      "median_price": 1680000000.0,
+      "median_price_per_m2": 13658536.585365854
+    },
+    {
+      "city": "Tangerang",
+      "district": "Pondok Benda",
+      "count": 1,
+      "median_lat": -6.3427231,
+      "median_long": 106.698045,
+      "median_price": 634000000.0,
+      "median_price_per_m2": 9906250.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Pondok Betung",
+      "count": 1,
+      "median_lat": -6.2625734,
+      "median_long": 106.7494866,
+      "median_price": 2400000000.0,
+      "median_price_per_m2": 8000000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Pondok Cabe",
+      "count": 10,
+      "median_lat": -6.3508185,
+      "median_long": 106.7612094,
+      "median_price": 1350000000.0,
+      "median_price_per_m2": 13095238.095238095
+    },
+    {
+      "city": "Tangerang",
+      "district": "Poris",
+      "count": 3,
+      "median_lat": -6.1715549,
+      "median_long": 106.664045,
+      "median_price": 950000000.0,
+      "median_price_per_m2": 16818181.818181816
+    },
+    {
+      "city": "Tangerang",
+      "district": "Rawakalong",
+      "count": 3,
+      "median_lat": -6.3715057,
+      "median_long": 106.6763056,
+      "median_price": 900000000.0,
+      "median_price_per_m2": 11111111.111111112
+    },
+    {
+      "city": "Tangerang",
+      "district": "Rempoa",
+      "count": 8,
+      "median_lat": -6.2892975,
+      "median_long": 106.758774,
+      "median_price": 2850000000.0,
+      "median_price_per_m2": 24969418.96024465
+    },
+    {
+      "city": "Tangerang",
+      "district": "Sepatan",
+      "count": 1,
+      "median_lat": -6.1230849,
+      "median_long": 106.5763435,
+      "median_price": 2300000000.0,
+      "median_price_per_m2": 3680000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Serua",
+      "count": 4,
+      "median_lat": -6.31423,
+      "median_long": 106.710505,
+      "median_price": 1135000000.0,
+      "median_price_per_m2": 15884194.053208137
+    },
+    {
+      "city": "Tangerang",
+      "district": "Sindang Jaya",
+      "count": 8,
+      "median_lat": -6.1677445,
+      "median_long": 106.4977165,
+      "median_price": 1330000000.0,
+      "median_price_per_m2": 9453781.512605041
+    },
+    {
+      "city": "Tangerang",
+      "district": "Sudimara",
+      "count": 1,
+      "median_lat": -6.2969629,
+      "median_long": 106.710635,
+      "median_price": 655000000.0,
+      "median_price_per_m2": 10234375.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Sutera Onix Alam Sutera",
+      "count": 2,
+      "median_lat": -6.2342017,
+      "median_long": 106.6597069,
+      "median_price": 6950000000.0,
+      "median_price_per_m2": 22891100.95735422
+    },
+    {
+      "city": "Tangerang",
+      "district": "Sutera Sitara Alam Sutera",
+      "count": 1,
+      "median_lat": -6.2345385,
+      "median_long": 106.6495436,
+      "median_price": 3200000000.0,
+      "median_price_per_m2": 32653061.224489797
+    },
+    {
+      "city": "Tangerang",
+      "district": "Tajur",
+      "count": 2,
+      "median_lat": -6.2371425,
+      "median_long": 106.693367,
+      "median_price": 1550000000.0,
+      "median_price_per_m2": 19241071.42857143
+    },
+    {
+      "city": "Tangerang",
+      "district": "Tanah Tinggi",
+      "count": 1,
+      "median_lat": -6.1733435,
+      "median_long": 106.6516845,
+      "median_price": 2500000000.0,
+      "median_price_per_m2": 20661157.02479339
+    },
+    {
+      "city": "Tangerang",
+      "district": "Tangerang Kota",
+      "count": 13,
+      "median_lat": -6.1766875,
+      "median_long": 106.650034,
+      "median_price": 1760000000.0,
+      "median_price_per_m2": 15600000.0
+    },
+    {
+      "city": "Tangerang",
+      "district": "Tigaraksa",
+      "count": 2,
+      "median_lat": -6.259875,
+      "median_long": 106.469015,
+      "median_price": 550000000.0,
+      "median_price_per_m2": 6547619.047619048
+    }
+  ]
+}
