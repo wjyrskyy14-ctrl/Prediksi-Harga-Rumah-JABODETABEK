@@ -1,198 +1,198 @@
 {
-  "best_model_name": "Voting Ensemble (GBR + ET + HGB)",
+  "best_model_name": "Gradient Boosting",
   "raw_rows": 3553,
   "cleaned_rows": 2758,
   "train_rows": 2206,
   "test_rows": 552,
   "best_metrics": {
-    "Model": "Voting Ensemble (GBR + ET + HGB)",
-    "CV R2 Mean": 0.8312294093588806,
-    "Test R2 (Rp)": 0.9077785381423427,
-    "Test R2 (Log)": 0.9372420110326523,
-    "Test MAE (Juta Rp)": 675.2283510847665,
-    "Test MedAE (Juta Rp)": 212.58872060058968,
-    "Test RMSE (Miliar Rp)": 1.4609067597050518,
-    "Test MAPE (%)": 21.3447295683571
+    "Model": "Gradient Boosting",
+    "R2 (Skala Rp)": 0.8807575971038514,
+    "R2 (Log-Scale)": 0.9283730427982593,
+    "MAE (Juta Rp)": 761.6212083365912,
+    "MedAE (Juta Rp)": 204.7134115877196,
+    "RMSE (Miliar Rp)": 1.7204021671971077,
+    "MAPE (%)": 23.008816892380153
   },
-  "interval_coverage_pct": 52.72,
-  "within_20_pct": 64.13,
-  "within_30_pct": 77.72,
+  "low_mult": 0.7495,
+  "high_mult": 1.2419,
+  "within_30_pct": 76.99,
+  "keep_districts": [
+    "Alam Sutera",
+    "BSD",
+    "BSD City",
+    "BSD Nusaloka",
+    "Babelan",
+    "Beji",
+    "Bekasi",
+    "Bekasi Kota",
+    "Bekasi Timur",
+    "Bekasi Utara",
+    "Bogor Barat",
+    "Bojong Gede",
+    "Bojong Sari",
+    "Cakung",
+    "Cempaka Putih",
+    "Cibinong",
+    "Cibubur",
+    "Cikeas",
+    "Cikupa",
+    "Cikupa Citra Raya",
+    "Cilandak",
+    "Cilebut",
+    "Cileungsi",
+    "Cilodong",
+    "Cimanggis",
+    "Cinangka",
+    "Cinere",
+    "Cipete",
+    "Cipondoh",
+    "Citayam",
+    "Curug",
+    "Gading Serpong",
+    "Galaxy",
+    "Grand Wisata",
+    "Green Lake City",
+    "Gunung Sindur",
+    "Harapan Indah",
+    "Jagakarsa",
+    "Jati Asih",
+    "Jatibening",
+    "Jatisampurna",
+    "Jatiwaringin",
+    "Jatiwarna",
+    "Jelambar",
+    "Jonggol",
+    "Karawaci",
+    "Kebayoran Baru",
+    "Kelapa Dua",
+    "Kelapa Gading",
+    "Kemang",
+    "Kemang Pratama",
+    "Kota Wisata",
+    "Lebak Bulus",
+    "Limo",
+    "Lippo Karawaci",
+    "Margonda",
+    "Meruya",
+    "Mustikajaya",
+    "Pancoran Mas",
+    "Pantai Indah Kapuk",
+    "Parung",
+    "Parung Panjang",
+    "Permata Buana",
+    "Pondok Cabe",
+    "Pondok Ungu",
+    "Puri Indah",
+    "Rawamangun",
+    "Sawangan",
+    "Sentul",
+    "Sentul City",
+    "Sukmajaya",
+    "Summarecon Bekasi",
+    "Tanah Baru",
+    "Tanah Sareal",
+    "Tangerang Kota",
+    "Tapos",
+    "Tarumajaya"
+  ],
   "model_comparison": [
     {
-      "Model": "Extra Trees",
-      "CV R2 Mean": 0.8119,
-      "Test R2 (Rp)": 0.9089,
-      "Test R2 (Log)": 0.9343,
-      "Test MAE (Juta Rp)": 649.29,
-      "Test MedAE (Juta Rp)": 186.6958,
-      "Test RMSE (Miliar Rp)": 1.4518,
-      "Test MAPE (%)": 21.2246
-    },
-    {
-      "Model": "Voting Ensemble (GBR + ET + HGB)",
-      "CV R2 Mean": 0.8312,
-      "Test R2 (Rp)": 0.9078,
-      "Test R2 (Log)": 0.9372,
-      "Test MAE (Juta Rp)": 675.2284,
-      "Test MedAE (Juta Rp)": 212.5887,
-      "Test RMSE (Miliar Rp)": 1.4609,
-      "Test MAPE (%)": 21.3447
-    },
-    {
-      "Model": "HistGradientBoosting",
-      "CV R2 Mean": 0.825,
-      "Test R2 (Rp)": 0.8809,
-      "Test R2 (Log)": 0.9336,
-      "Test MAE (Juta Rp)": 736.9409,
-      "Test MedAE (Juta Rp)": 216.426,
-      "Test RMSE (Miliar Rp)": 1.6599,
-      "Test MAPE (%)": 21.8415
-    },
-    {
       "Model": "Random Forest",
-      "CV R2 Mean": 0.8093,
-      "Test R2 (Rp)": 0.8963,
-      "Test R2 (Log)": 0.9289,
-      "Test MAE (Juta Rp)": 705.2815,
-      "Test MedAE (Juta Rp)": 212.9298,
-      "Test RMSE (Miliar Rp)": 1.5493,
-      "Test MAPE (%)": 22.4604
+      "R2 (Skala Rp)": 0.8831,
+      "R2 (Log-Scale)": 0.9263,
+      "MAE (Juta Rp)": 762.4381,
+      "MedAE (Juta Rp)": 205.7866,
+      "RMSE (Miliar Rp)": 1.7038,
+      "MAPE (%)": 23.0487
     },
     {
       "Model": "Gradient Boosting",
-      "CV R2 Mean": 0.8267,
-      "Test R2 (Rp)": 0.8881,
-      "Test R2 (Log)": 0.931,
-      "Test MAE (Juta Rp)": 731.6703,
-      "Test MedAE (Juta Rp)": 222.3779,
-      "Test RMSE (Miliar Rp)": 1.6095,
-      "Test MAPE (%)": 22.6501
+      "R2 (Skala Rp)": 0.8808,
+      "R2 (Log-Scale)": 0.9284,
+      "MAE (Juta Rp)": 761.6212,
+      "MedAE (Juta Rp)": 204.7134,
+      "RMSE (Miliar Rp)": 1.7204,
+      "MAPE (%)": 23.0088
     },
     {
-      "Model": "Ridge (Linear Baseline)",
-      "CV R2 Mean": 0.7774,
-      "Test R2 (Rp)": 0.8641,
-      "Test R2 (Log)": 0.9166,
-      "Test MAE (Juta Rp)": 807.0999,
-      "Test MedAE (Juta Rp)": 289.953,
-      "Test RMSE (Miliar Rp)": 1.7737,
-      "Test MAPE (%)": 25.9892
+      "Model": "Ridge Regression",
+      "R2 (Skala Rp)": 0.8772,
+      "R2 (Log-Scale)": 0.9227,
+      "MAE (Juta Rp)": 792.8916,
+      "MedAE (Juta Rp)": 250.9405,
+      "RMSE (Miliar Rp)": 1.7456,
+      "MAPE (%)": 25.0584
     }
   ],
   "feature_importance": [
     {
       "feature": "building_size_m2",
-      "importance_mean": 0.33198,
-      "importance_std": 0.01454
+      "importance": 0.46714
     },
     {
       "feature": "log_building",
-      "importance_mean": 0.20732,
-      "importance_std": 0.00845
-    },
-    {
-      "feature": "land_size_m2",
-      "importance_mean": 0.15078,
-      "importance_std": 0.0105
-    },
-    {
-      "feature": "district",
-      "importance_mean": 0.12484,
-      "importance_std": 0.01071
+      "importance": 0.23951
     },
     {
       "feature": "log_land",
-      "importance_mean": 0.10243,
-      "importance_std": 0.0056
+      "importance": 0.07446
+    },
+    {
+      "feature": "land_size_m2",
+      "importance": 0.06696
     },
     {
       "feature": "dist_to_monas_km",
-      "importance_mean": 0.01822,
-      "importance_std": 0.00405
-    },
-    {
-      "feature": "lat",
-      "importance_mean": 0.01817,
-      "importance_std": 0.0054
+      "importance": 0.02661
     },
     {
       "feature": "long",
-      "importance_mean": 0.01364,
-      "importance_std": 0.0076
-    },
-    {
-      "feature": "city",
-      "importance_mean": 0.01276,
-      "importance_std": 0.00376
-    },
-    {
-      "feature": "dist_to_scbd_km",
-      "importance_mean": 0.00792,
-      "importance_std": 0.00401
-    },
-    {
-      "feature": "floors",
-      "importance_mean": 0.00517,
-      "importance_std": 0.00298
-    },
-    {
-      "feature": "building_land_ratio",
-      "importance_mean": 0.00514,
-      "importance_std": 0.00232
-    },
-    {
-      "feature": "has_maid_area",
-      "importance_mean": 0.0045,
-      "importance_std": 0.00137
-    },
-    {
-      "feature": "property_condition_clean",
-      "importance_mean": 0.00361,
-      "importance_std": 0.00314
-    },
-    {
-      "feature": "facility_count",
-      "importance_mean": 0.00305,
-      "importance_std": 0.00083
-    },
-    {
-      "feature": "bathrooms",
-      "importance_mean": 0.00218,
-      "importance_std": 0.00165
-    },
-    {
-      "feature": "furnishing_clean",
-      "importance_mean": 0.00157,
-      "importance_std": 0.00248
+      "importance": 0.02372
     },
     {
       "feature": "electricity_va",
-      "importance_mean": 0.00154,
-      "importance_std": 0.00157
+      "importance": 0.02281
     },
     {
-      "feature": "bedrooms",
-      "importance_mean": 0.00086,
-      "importance_std": 0.00097
+      "feature": "bathrooms",
+      "importance": 0.01754
     },
     {
-      "feature": "certificate",
-      "importance_mean": 0.00023,
-      "importance_std": 0.00124
+      "feature": "lat",
+      "importance": 0.01503
+    },
+    {
+      "feature": "floors",
+      "importance": 0.01
+    },
+    {
+      "feature": "building_land_ratio",
+      "importance": 0.00899
     },
     {
       "feature": "total_parking",
-      "importance_mean": -0.0001,
-      "importance_std": 0.0013
+      "importance": 0.00293
+    },
+    {
+      "feature": "city_Bekasi",
+      "importance": 0.00232
+    },
+    {
+      "feature": "property_condition_clean_baru",
+      "importance": 0.00205
+    },
+    {
+      "feature": "district_group_Babelan",
+      "importance": 0.00185
     }
   ],
   "cleaning_audit": {
-    "01_raw_rows": 3553,
-    "02_after_drop_critical_na": 3551,
-    "03_after_deduplication": 2911,
-    "04_after_geo_bounds": 2906,
-    "05_after_non_residential_filter": 2814,
-    "06_after_domain_sanity_bounds": 2758
+    "01_data_awal": 3553,
+    "02_hapus_target_luas_kosong": 3551,
+    "03_hapus_duplikat": 2910,
+    "04_filter_lokasi_jabodetabek": 2905,
+    "05_hapus_iklan_non_rumah": 2814,
+    "06_batas_wajar_properti": 2758
   },
   "district_lookup": [
     {

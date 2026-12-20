@@ -1,19 +1,29 @@
-# Prediksi Harga Rumah Jabodetabek — End-to-End Data Science & Streamlit App
+# Prediksi Harga Rumah Jabodetabek — Data Science & Streamlit App
 
-Proyek *end-to-end data science* untuk mengestimasi harga pasar wajar properti residensial di wilayah **Jabodetabek** (Jakarta, Bogor, Depok, Tangerang, Bekasi), lengkap dengan rentang estimasi (*prediction interval* P15–P85), pencarian properti pembanding (*comparable properties*), dan dashboard riset pasar interaktif berbasis **Streamlit**.
+<!-- Setelah deploy di Streamlit Community Cloud, ganti URL di bawah dengan link app lu -->
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/)
+
+> **Live Demo:** [Klik di sini untuk mencoba aplikasi Streamlit](https://share.streamlit.io/) *(ganti dengan URL `*.streamlit.app` setelah deploy)*
+
+Proyek *end-to-end data science* untuk memprediksi harga pasar wajar rumah tinggal di wilayah **Jabodetabek** (Jakarta, Bogor, Depok, Tangerang, Bekasi), lengkap dengan rentang harga wajar, simulasi perubahan luas, daftar properti pembanding nyata, dan peta riset pasar interaktif berbasis **Streamlit**.
+
+### Highlight Teknis
+- **Data Quality Audit & Cleaning Bertahap**: Membersihkan duplikat repost agen, spasi berlebih pada nama kota, nilai kategori yang tertukar, listing non-rumah (*kost*, *oper kredit*), dan koordinat di luar Jabodetabek (3.553 baris -> **2.758 properti unik**).
+- **Feature Engineering Domain Properti**: Transformasi logaritma luas (`log_land`, `log_building`), rasio bangunan terhadap tanah, ekstraksi daya listrik (VA), jarak ke pusat Jakarta (Monas), serta pengelompokan kecamatan (`district_group`).
+- **Pipeline Machine Learning**: Membandingkan `Ridge Regression`, `Random Forest`, dan `Gradient Boosting` menggunakan `ColumnTransformer` (`SimpleImputer`, `StandardScaler`, `OneHotEncoder`) dengan target skala `np.log1p(price_in_rp)`.
+- **Aplikasi Web Interaktif**: Kalkulator valuasi properti + rentang kewajaran harga + simulasi sensitivitas + properti pembanding nyata + peta riset pasar Jabodetabek.
 
 ---
 
 ## Ringkasan Performa Model
 
-- **Model Produksi**: `Voting Ensemble (GradientBoosting + ExtraTrees + HistGradientBoosting)` dengan target tertransformasi `log1p(price_in_rp)` melalui `TransformedTargetRegressor` dalam *pipeline* bebas kebocoran data (*zero data leakage*).
-- **Dataset**: `Dataset/jabodetabek_house_price.csv` (3.553 baris mentah -> **2.758 properti residensial unik** setelah deduplikasi repost agen, filter koordinat Jabodetabek, dan penghapusan listing non-residen seperti *kost* dan *oper kredit*).
-- **Evaluasi Holdout Test Set**:
-  - **$R^2$ (Skala Rupiah)**: `0.9075`
-  - **$R^2$ (Log-Scale)**: `0.9378`
-  - **MAE**: `Rp 667.0 Juta`
-  - **Median Absolute Error (MedAE)**: `Rp 209.7 Juta`
-  - **MAPE**: `21.12%`
+- **Model Terbaik**: `Gradient Boosting Regressor`
+- **Evaluasi Data Uji (Holdout Test Set)**:
+  - **$R^2$ (Skala Rupiah)**: `0.8808`
+  - **$R^2$ (Log-Scale)**: `0.9284`
+  - **MAE**: `Rp 761.6 Juta`
+  - **Median Absolute Error (MedAE)**: `Rp 204.7 Juta`
+  - **MAPE**: `23.01%`
 
 ---
 
@@ -23,16 +33,11 @@ Proyek *end-to-end data science* untuk mengestimasi harga pasar wajar properti r
 ├── Dataset/
 │   └── jabodetabek_house_price.csv   # Dataset mentah listing rumah Jabodetabek
 ├── data/
-│   └── jabodetabek_cleaned.csv       # Dataset bersih hasil pipeline notebook
+│   └── jabodetabek_cleaned.csv       # Dataset bersih hasil notebook
 ├── models/
-│   ├── house_price_model.joblib      # Model utama (Voting Ensemble)
-│   ├── quantile_low_model.joblib     # Model kuantil P15 (batas bawah)
-│   ├── quantile_high_model.joblib    # Model kuantil P85 (batas atas)
-│   └── model_metadata.json           # Metrik evaluasi, feature importance, & lookup kawasan
-├── src/
-│   ├── __init__.py
-│   └── features.py                   # Modul shared cleaning & feature engineering
-├── prediksi.ipynb                    # Notebook analisis lengkap (CRISP-DM)
+│   ├── house_price_model.joblib      # Model Pipeline terlatih (Gradient Boosting)
+│   └── model_metadata.json           # Metrik evaluasi, feature importance, & daftar kawasan
+├── prediksi.ipynb                    # Notebook step-by-step lengkap (CRISP-DM)
 ├── app.py                            # Aplikasi web Streamlit
 ├── requirements.txt                  # Daftar dependensi Python
 └── .gitignore
@@ -46,7 +51,7 @@ Proyek *end-to-end data science* untuk mengestimasi harga pasar wajar properti r
    ```bash
    pip install -r requirements.txt
    ```
-2. *(Opsional)* **Jalankan ulang notebook** jika ingin melatih ulang model dari awal:
+2. *(Opsional)* **Jalankan ulang notebook** jika ingin melatih ulang model:
    Buka dan jalankan seluruh sel di `prediksi.ipynb`.
 3. **Jalankan aplikasi Streamlit**:
    ```bash

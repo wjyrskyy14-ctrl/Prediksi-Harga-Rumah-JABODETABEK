@@ -1,8 +1,10 @@
 """
 Aplikasi Streamlit: Valuasi Harga Rumah & Riset Pasar Properti Jabodetabek.
 
-Menjalankan inferensi real-time menggunakan ensemble pipeline terlatih (`models/house_price_model.joblib`),
-model rentang kuantil P15-P85, serta dataset bersih untuk pencarian properti pembanding dan riset pasar.
+Menggunakan model Gradient Boosting yang dilatih di `prediksi.ipynb` untuk:
+1. Memprediksi harga pasar wajar rumah beserta rentang estimasinya.
+2. Menampilkan simulasi perubahan luas & daftar properti pembanding nyata.
+3. Menyajikan peta dan statistik pasar properti Jabodetabek.
 """
 
 from __future__ import annotations
@@ -17,10 +19,10 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.features import MODEL_FEATURES, engineer_features, format_rupiah
+BASE_DIR = Path(__file__).resolve().parent
 
 # ------------------------------------------------------------------------------
-# Konfigurasi Halaman & Gaya Visual
+# Konfigurasi Halaman & Gaya Kartu Hasil
 # ------------------------------------------------------------------------------
 st.set_page_config(
     page_title="Valuasi Properti Jabodetabek",
@@ -64,97 +66,124 @@ st.markdown(
 )
 
 
-# ------------------------------------------------------------------------------
-# Loader Artefak dengan Caching
-# ------------------------------------------------------------------------------
+def format_rupiah(value: float) -> str:
+    """Format nominal Rupiah ke bentuk ringkas (Miliar / Juta)."""
+    if pd.isna(value):
+        return "-"
+    abs_val = abs(value)
+    sign = "-" if value < 0 else ""
+    if abs_val >= 1e9:
+        return f"{sign}Rp {abs_val / 1e9:,.2f} Miliar"
+    if abs_val >= 1e6:
+        return f"{sign}Rp {abs_val / 1e6:,.1f} Juta"
+    return f"{sign}Rp {abs_val:,.0f}"
+
+
 @st.cache_resource(show_spinner="Memuat model machine learning...")
-def load_models():
-    model = joblib.load("models/house_price_model.joblib")
-    q_low = joblib.load("models/quantile_low_model.joblib")
-    q_high = joblib.load("models/quantile_high_model.joblib")
-    return model, q_low, q_high
+def load_model():
+    return joblib.load(BASE_DIR / "models" / "house_price_model.joblib")
 
 
 @st.cache_data(show_spinner="Memuat data referensi pasar...")
 def load_assets():
-    with open("models/model_metadata.json", "r", encoding="utf-8") as f:
+    with open(BASE_DIR / "models" / "model_metadata.json", "r", encoding="utf-8") as f:
         metadata = json.load(f)
-    df = pd.read_csv("data/jabodetabek_cleaned.csv")
+    df = pd.read_csv(BASE_DIR / "data" / "jabodetabek_cleaned.csv")
     df["price_per_m2"] = df["price_in_rp"] / df["land_size_m2"]
     district_df = pd.DataFrame(metadata["district_lookup"])
     return metadata, df, district_df
 
 
-def check_artifacts_exist() -> bool:
-    required = [
-        Path("models/house_price_model.joblib"),
-        Path("models/quantile_low_model.joblib"),
-        Path("models/quantile_high_model.joblib"),
-        Path("models/model_metadata.json"),
-        Path("data/jabodetabek_cleaned.csv"),
-    ]
-    return all(p.exists() for p in required)
-
-
-if not check_artifacts_exist():
-    st.error(
-        "Artefak model belum ditemukan. Jalankan seluruh sel di `prediksi.ipynb` terlebih dahulu "
-        "untuk menghasilkan folder `models/` dan `data/`."
-    )
+required_files = [
+    BASE_DIR / "models" / "house_price_model.joblib",
+    BASE_DIR / "models" / "model_metadata.json",
+    BASE_DIR / "data" / "jabodetabek_cleaned.csv",
+]
+if not all(p.exists() for p in required_files):
+    st.error("File model atau data bersih belum ada. Jalankan seluruh sel di `prediksi.ipynb` terlebih dahulu.")
     st.stop()
 
-model, q_low_model, q_high_model = load_models()
+model = load_model()
 metadata, df_market, district_df = load_assets()
 best_metrics = metadata["best_metrics"]
+keep_districts = set(metadata["keep_districts"])
 
 
-def predict_valuation(input_row: pd.DataFrame) -> tuple[float, float, float]:
-    """Mengembalikan (estimasi_utama, batas_bawah_p15, batas_atas_p85) dalam Rupiah."""
-    feat_df = engineer_features(input_row)[MODEL_FEATURES]
-    pred = float(np.maximum(model.predict(feat_df)[0], 1.5e8))
-    low = float(np.maximum(q_low_model.predict(feat_df)[0], 1.0e8))
-    high = float(np.maximum(q_high_model.predict(feat_df)[0], pred))
-    # Pastikan konsistensi urutan kuantil (quantile crossing guard)
-    low = min(low, pred * 0.96)
-    high = max(high, pred * 1.04)
-    return pred, low, high
+def prepare_features(row_dict: dict) -> pd.DataFrame:
+    """Mengubah input form menjadi kolom fitur yang sama persis dengan saat training."""
+    land = float(row_dict["land_size_m2"])
+    building = float(row_dict["building_size_m2"])
+    lat = float(row_dict["lat"])
+    lon = float(row_dict["long"])
+    district = row_dict["district"]
+
+    features = {
+        "land_size_m2": land,
+        "building_size_m2": building,
+        "log_land": float(np.log1p(land)),
+        "log_building": float(np.log1p(building)),
+        "bedrooms": float(row_dict["bedrooms"]),
+        "bathrooms": float(row_dict["bathrooms"]),
+        "floors": float(row_dict["floors"]),
+        "total_parking": float(row_dict["carports"] + row_dict["garages"]),
+        "electricity_va": float(row_dict["electricity_va"]),
+        "building_land_ratio": building / max(land, 1.0),
+        "lat": lat,
+        "long": lon,
+        "dist_to_monas_km": float(np.sqrt(((lat - (-6.1754)) * 111) ** 2 + ((lon - 106.8272) * 111) ** 2)),
+        "city": row_dict["city"],
+        "district_group": district if district in keep_districts else "Lainnya",
+        "certificate": row_dict["certificate"],
+        "property_condition_clean": row_dict["property_condition_clean"],
+        "furnishing_clean": row_dict["furnishing_clean"],
+    }
+    return pd.DataFrame([features])
+
+
+def predict_valuation(row_dict: dict) -> tuple[float, float, float]:
+    """Memprediksi harga (expm1 dari log1p) beserta rentang wajar batas bawah & atas."""
+    feat_df = prepare_features(row_dict)
+    pred_log = float(model.predict(feat_df)[0])
+    pred_rp = float(np.maximum(np.expm1(pred_log), 1.5e8))
+    low_rp = pred_rp * float(metadata["low_mult"])
+    high_rp = pred_rp * float(metadata["high_mult"])
+    return pred_rp, low_rp, high_rp
 
 
 # ------------------------------------------------------------------------------
-# Sidebar Ringkasan Proyek
+# Sidebar Ringkasan Model
 # ------------------------------------------------------------------------------
 with st.sidebar:
     st.title("🏠 Jabodetabek Realty AI")
-    st.caption("Sistem Valuasi Harga Rumah & Riset Pasar Berbasis Data Science")
+    st.caption("Aplikasi Valuasi Harga Rumah & Riset Pasar Properti")
     st.divider()
 
-    st.subheader("Performa Model Produksi")
+    st.subheader("Performa Model")
     st.markdown(f"**Model:** `{metadata['best_model_name']}`")
     col_s1, col_s2 = st.columns(2)
-    col_s1.metric("R² (Skala Rp)", f"{best_metrics['Test R2 (Rp)']:.3f}")
-    col_s2.metric("R² (Log-Scale)", f"{best_metrics['Test R2 (Log)']:.3f}")
+    col_s1.metric("R² (Skala Rp)", f"{best_metrics['R2 (Skala Rp)']:.3f}")
+    col_s2.metric("R² (Log-Scale)", f"{best_metrics['R2 (Log-Scale)']:.3f}")
     col_s3, col_s4 = st.columns(2)
-    col_s3.metric("Median Error", f"Rp {best_metrics['Test MedAE (Juta Rp)']:.0f} Jt")
-    col_s4.metric("MAPE", f"{best_metrics['Test MAPE (%)']:.1f}%")
+    col_s3.metric("Median Error", f"Rp {best_metrics['MedAE (Juta Rp)']:.0f} Jt")
+    col_s4.metric("MAPE", f"{best_metrics['MAPE (%)']:.1f}%")
 
     st.divider()
     st.caption(
         f"Dilatih dari **{metadata['cleaned_rows']:,} properti unik** "
-        f"(disaring dari {metadata['raw_rows']:,} listing mentah untuk mencegah kebocoran data)."
+        f"(disaring dari {metadata['raw_rows']:,} data mentah)."
     )
     st.info(
-        "Tip: Gunakan rentang estimasi **P15–P85** sebagai acuan negosiasi harga wajar, "
-        "bukan hanya satu angka mutlak."
+        "Tip: Gunakan rentang estimasi harga sebagai acuan negosiasi, bukan satu angka mutlak."
     )
 
 
 # ------------------------------------------------------------------------------
-# Header Utama & Navigasi Tab
+# Header Utama & Navigasi 3 Tab
 # ------------------------------------------------------------------------------
 st.title("Valuasi Harga Rumah & Intelijen Pasar Jabodetabek")
 st.markdown(
-    "Aplikasi ini mengubah model regresi *ensemble* dari notebook analisis menjadi alat bantu keputusan "
-    "untuk **pembeli, penjual, maupun analis properti**."
+    "Aplikasi ini mengubah model Machine Learning dari `prediksi.ipynb` menjadi alat bantu "
+    "estimasi harga wajar, pencarian rumah pembanding, dan riset pasar properti."
 )
 
 tab_val, tab_market, tab_model = st.tabs(
@@ -182,7 +211,6 @@ with tab_val:
         )
         selected_district = st.selectbox("Kecamatan / Kawasan", city_districts)
 
-        # Ambil koordinat median kecamatan secara otomatis agar user tidak perlu menebak lat/long
         dist_info = district_df[
             (district_df["city"] == selected_city) & (district_df["district"] == selected_district)
         ].iloc[0]
@@ -205,7 +233,7 @@ with tab_val:
             index=2,
         )
 
-        c9, c10 = st.columns(2)
+        c9, c10, c11 = st.columns(3)
         certificate = c9.selectbox(
             "Sertifikat",
             ["shm - sertifikat hak milik", "hgb - hak guna bangunan", "lainnya (ppjb,girik,adat,dll)"],
@@ -216,45 +244,33 @@ with tab_val:
             ["baru", "bagus sekali", "bagus", "sudah renovasi", "butuh renovasi"],
             index=2,
         )
-
-        c11, c12 = st.columns(2)
         furnishing = c11.selectbox(
-            "Kondisi Perabotan",
+            "Perabotan",
             ["unfurnished", "semi furnished", "furnished"],
             index=0,
         )
-        facility_count = c12.slider("Jumlah Fasilitas Cluster", min_value=0, max_value=12, value=3)
-
-        has_maid = st.checkbox("Memiliki Kamar / Area ART (Asisten Rumah Tangga)", value=False)
 
         with st.expander("Koordinat GPS Opsional (Otomatis dari Pusat Kawasan)"):
             lat_val = st.number_input("Latitude", value=float(dist_info["median_lat"]), format="%.6f")
             long_val = st.number_input("Longitude", value=float(dist_info["median_long"]), format="%.6f")
 
-    # Susun DataFrame 1 baris sesuai format fitur model
-    user_input = pd.DataFrame(
-        [
-            {
-                "city": selected_city,
-                "district": selected_district,
-                "land_size_m2": float(land_size),
-                "building_size_m2": float(building_size),
-                "bedrooms": float(bedrooms),
-                "bathrooms": float(bathrooms),
-                "floors": float(floors),
-                "carports": float(carports),
-                "garages": float(garages),
-                "electricity_va": float(electricity_va),
-                "has_maid_area": int(has_maid),
-                "facility_count": int(facility_count),
-                "certificate": certificate,
-                "property_condition_clean": property_condition,
-                "furnishing_clean": furnishing,
-                "lat": float(lat_val),
-                "long": float(long_val),
-            }
-        ]
-    )
+    user_input = {
+        "city": selected_city,
+        "district": selected_district,
+        "land_size_m2": land_size,
+        "building_size_m2": building_size,
+        "bedrooms": bedrooms,
+        "bathrooms": bathrooms,
+        "floors": floors,
+        "carports": carports,
+        "garages": garages,
+        "electricity_va": electricity_va,
+        "certificate": certificate,
+        "property_condition_clean": property_condition,
+        "furnishing_clean": furnishing,
+        "lat": lat_val,
+        "long": long_val,
+    }
 
     pred_rp, low_rp, high_rp = predict_valuation(user_input)
     price_per_m2_land = pred_rp / land_size
@@ -269,7 +285,7 @@ with tab_val:
                 <div class="hero-label">Estimasi Harga Pasar Wajar ({selected_district}, {selected_city})</div>
                 <div class="hero-value">{format_rupiah(pred_rp)}</div>
                 <div class="hero-sub">
-                    Rentang Kewajaran Pasar (P15–P85): <strong>{format_rupiah(low_rp)}</strong> s.d.
+                    Rentang Kewajaran Pasar: <strong>{format_rupiah(low_rp)}</strong> s.d.
                     <strong>{format_rupiah(high_rp)}</strong>
                 </div>
             </div>
@@ -277,7 +293,6 @@ with tab_val:
             unsafe_allow_html=True,
         )
 
-        # KPI Turunan & Benchmarking Kawasan
         dist_med_price = float(dist_info["median_price"])
         dist_med_m2 = float(dist_info["median_price_per_m2"])
         diff_m2_pct = ((price_per_m2_land - dist_med_m2) / dist_med_m2) * 100
@@ -291,16 +306,15 @@ with tab_val:
             f"{int(dist_info['count'])} listing acuan",
         )
 
-        # Simulasi Sensitivitas (What-If Analysis)
         st.markdown("#### Simulasi Sensitivitas Luas Tanah & Bangunan")
         scale_factors = np.linspace(0.65, 1.45, 9)
         sim_rows = []
         for sf in scale_factors:
-            row_land = user_input.copy()
+            row_land = dict(user_input)
             row_land["land_size_m2"] = max(20.0, float(land_size) * sf)
             p_land, _, _ = predict_valuation(row_land)
 
-            row_build = user_input.copy()
+            row_build = dict(user_input)
             row_build["building_size_m2"] = max(18.0, float(building_size) * sf)
             p_build, _, _ = predict_valuation(row_build)
 
@@ -341,7 +355,6 @@ with tab_val:
         )
         st.plotly_chart(fig_sim, width="stretch")
 
-    # Properti Pembanding Nyata (Comparable Properties / Comps)
     st.divider()
     st.subheader(f"Properti Pembanding Nyata di {selected_city}")
     comps_pool = df_market[df_market["district"] == selected_district].copy()
@@ -350,7 +363,6 @@ with tab_val:
         comps_pool = df_market[df_market["city"] == selected_city].copy()
         scope_label = f"Kota {selected_city}"
 
-    # Hitung jarak kemiripan spesifikasi (normalized Euclidean distance)
     comps_pool["sim_score"] = (
         ((comps_pool["land_size_m2"] - land_size) / max(land_size, 1)) ** 2
         + ((comps_pool["building_size_m2"] - building_size) / max(building_size, 1)) ** 2
@@ -415,7 +427,6 @@ with tab_market:
         k3.metric("Median Harga / m² Tanah", format_rupiah(filtered["price_per_m2"].median()))
         k4.metric("Median Luas Tanah / Bangunan", f"{filtered['land_size_m2'].median():.0f} / {filtered['building_size_m2'].median():.0f} m²")
 
-        # Peta Interaktif Harga/m2
         filtered["harga_miliar"] = filtered["price_in_rp"] / 1e9
         filtered["rp_m2_juta"] = filtered["price_per_m2"] / 1e6
 
@@ -447,7 +458,6 @@ with tab_market:
         fig_map.update_layout(height=470, margin=dict(l=0, r=0, t=40, b=0))
         st.plotly_chart(fig_map, width="stretch")
 
-        # Ranking Kecamatan Termahal vs Paling Terjangkau
         col_top, col_low = st.columns(2)
         dist_rank = (
             filtered.groupby(["city", "district"])
@@ -489,34 +499,34 @@ with tab_model:
     col_m1, col_m2 = st.columns(2)
 
     with col_m1:
-        st.markdown("#### Perbandingan Performa Model (Holdout Test Set)")
+        st.markdown("#### Perbandingan 3 Model (Data Uji / Test Set)")
         comp_df = pd.DataFrame(metadata["model_comparison"])
         st.dataframe(comp_df, width="stretch", hide_index=True)
 
         fig_comp = px.bar(
-            comp_df.sort_values("Test MAPE (%)", ascending=False),
-            x="Test MAPE (%)",
+            comp_df.sort_values("MAPE (%)", ascending=False),
+            x="MAPE (%)",
             y="Model",
             orientation="h",
-            text="Test MAPE (%)",
+            text="MAPE (%)",
             title="Perbandingan Error Persentase (MAPE % — Makin Kecil Makin Baik)",
-            color="Test R2 (Log)",
+            color="R2 (Log-Scale)",
             color_continuous_scale="Viridis",
         )
         fig_comp.update_layout(height=350)
         st.plotly_chart(fig_comp, width="stretch")
 
     with col_m2:
-        st.markdown("#### Faktor Penentu Harga (Permutation Importance)")
-        imp_df = pd.DataFrame(metadata["feature_importance"]).head(12).sort_values("importance_mean")
+        st.markdown("#### Faktor Penentu Harga (Feature Importance)")
+        imp_df = pd.DataFrame(metadata["feature_importance"]).head(10).sort_values("importance")
         fig_imp = px.bar(
             imp_df,
-            x="importance_mean",
+            x="importance",
             y="feature",
             orientation="h",
-            title="Top 12 Fitur Paling Berpengaruh terhadap R²",
-            labels={"importance_mean": "Penurunan R² saat Fitur Diacak", "feature": "Fitur"},
-            color="importance_mean",
+            title="Top 10 Fitur Paling Berpengaruh",
+            labels={"importance": "Tingkat Pengaruh", "feature": "Fitur"},
+            color="importance",
             color_continuous_scale="Teal",
         )
         fig_imp.update_layout(height=350, coloraxis_showscale=False)
@@ -529,8 +539,7 @@ with tab_model:
         st.dataframe(audit_df, width="stretch", hide_index=True)
 
     st.info(
-        f"**Catatan Metodologi:** Target harga dilatih menggunakan transformasi `log1p` di dalam `TransformedTargetRegressor` "
-        f"dan seluruh imputasi/encoding dibungkus dalam `Pipeline` agar bebas dari kebocoran data (*data leakage*). "
-        f"Pada uji validasi holdout ({metadata['test_rows']:,} properti), **{metadata['within_30_pct']:.1f}%** prediksi "
-        f"berada dalam rentang ±30% dari harga listing, dan interval kuantil P15–P85 mencakup **{metadata['interval_coverage_pct']:.1f}%** harga aktual."
+        f"**Catatan Metodologi:** Target harga dilatih menggunakan `np.log1p(price_in_rp)` dan dikembalikan dengan `np.expm1()`. "
+        f"Pada data uji ({metadata['test_rows']:,} properti), **{metadata['within_30_pct']:.1f}%** prediksi "
+        f"berada dalam rentang ±30% dari harga listing."
     )
